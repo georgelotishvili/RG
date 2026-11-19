@@ -1,8 +1,33 @@
-# First-Principles Primordial Nucleosynthesis (BBN) Coframe Clock Invariance and Quantitative JWST Early Massive Galaxy Process-Time Assembly Closure
+# BBN Reaction-Clock Invariance and Halo Assembly: Current Result and V1 Record
+
+## Current result — integrated 2026-10-29
+
+The working implementation is [Operational_Cosmology](../Operational_Cosmology/), with the derivation and result map in the [cosmology ledger](../README.md). Its `generate_ijmpd_figures_and_verify.py`, `verify_relative_clock_test.py`, and `fit_relative_clock_observations.py` supply the current numerical and symbolic results.
+
+The common-coframe cancellation extends to every reaction order $m\ge1$:
+
+$$
+\lambda_{m,F,t}=p^{3(m-1)+1}\lambda_{m,\mathrm{op},\tau},\qquad
+n_{b,F}=p^{-3}n_{b,\mathrm{op}},\qquad
+\left.\frac{dY}{dA}\right|_m=
+\frac{n_{b,\mathrm{op}}^{m-1}\lambda_{m,\mathrm{op},\tau}\mathcal F_m(Y)}{A H_A^{(\tau)}}.
+$$
+
+The three-channel Born weak-rate benchmark uses experimental lifetime normalizations $877.75$ and $878.4\,\mathrm{s}$. At the prescribed $T_{\mathrm{nuc}}=0.07792\,\mathrm{MeV}$ it gives $2X_n=0.253173$ and $0.253303$. The reduced deuterium-destruction calculation gives $y_d=1.8250\times10^{-5}$; operational-time and foundation-time trajectories agree to $1.02\times10^{-13}$. These are numerical tests of the clock transformation. Precision primordial abundances require the full corrected weak rates and nuclear network.
+
+The time dictionary is $d\tau=p\,dt$, with present operational proper age $\Delta\tau_0=13.7965\,\mathrm{Gyr}$ and foundation coordinate age $\Delta t_0=9.3632\,\mathrm{Gyr}$. Gas processing uses $d\tau_{\mathrm{eff}}=p^{\beta_{\mathrm{asm}}}d\tau$; the $24.580\,\mathrm{Gyr}$ integral is its $\beta_{\mathrm{asm}}=1$ effective assembly envelope. Stellar aging uses the separate law $d\tau_{\mathrm{stel}}=p^{\beta_{\mathrm{stel}}}d\tau$, with $\beta_{\mathrm{stel}}=0$ on the universal operational-clock branch. Thus the former amplified stellar-age and Balmer-break claims are superseded by the explicit gas/stellar-clock distinction.
+
+The joint 20-chronometer + four-radial-BAO fit constrains $\kappa=3\beta_{\mathrm{stel}}/(q+3)$ to $0.104^{+0.215}_{-0.205}$ (68% profile interval), with $\chi^2_{\min}/\mathrm{dof}=8.739/19$. At $q=2$, $\widehat\beta_{\mathrm{stel}}=0.173^{+0.359}_{-0.341}$. The fit uses the published BAO covariances, diagonal quoted chronometer errors, free normalizations, and a quadratic log-expansion reconstruction; linear and cubic reconstructions provide sensitivity checks.
+
+## Historical V1 record
+
+The sections below preserve the earlier calculation and its recorded checks. The current result above replaces V1's precision-abundance interpretation and its universal amplified stellar-age interpretation. The archived JSON and its hashes preserve the original run; the verifier labels reruns `HISTORICAL_REFERENCE` and writes them to `cosmological_bbn_and_jwst_process_maturity_historical_rerun.json`.
 
 **Package ID:** `REFG_COSMOLOGICAL_BBN_AND_JWST_PROCESS_MATURITY_V1`  
-**Status:** `PASS` (`18/18` automated symbolic and numerical verification checks passed)  
-**Verification Script:** `RefG/work 3/Cosmology_and_LSS/BBN_and_JWST_Process_Maturity/verify_cosmological_bbn_and_jwst_process_maturity.py` (`SHA-256: 57ea24dddf23acbcb28c78f8ddbf7c741fd652610c62282546da8f821c18b5ee`)  
+**Status:** `HISTORICAL_REFERENCE` (recorded V1 check result: `18/18`)
+
+**Verification Script:** `RefG/work 3/Cosmology_and_LSS/BBN_and_JWST_Process_Maturity/verify_cosmological_bbn_and_jwst_process_maturity.py` (recorded V1 source `SHA-256: 57ea24dddf23acbcb28c78f8ddbf7c741fd652610c62282546da8f821c18b5ee`; current verifier carries the historical-status label)
+
 **Result Artifact:** `RefG/work 3/Cosmology_and_LSS/BBN_and_JWST_Process_Maturity/cosmological_bbn_and_jwst_process_maturity_result.json` (`SHA-256: 0c682b8f0663dc3a070e9db53b9319d4faafa29a0e040782d2c1071a220619eb`)
 
 ---

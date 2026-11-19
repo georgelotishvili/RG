@@ -1,10 +1,32 @@
-# Cosmological Sound Horizon ($r_s, r_d$), BAO $100\,h^{-1}\text{ Mpc}$ Standard Ruler, CMB Acoustic Peaks ($\theta_*, \ell_A, \ell_1, \ell_2, \ell_3$), and Linear Perturbation Growth ($D_+(A), \gamma = 6/11, f\sigma_8(z)$) on the $A = a/p = a^{5/2}$ Operational Geometry
+# Cosmological Sound Horizon, Acoustic Peaks and Linear Growth: Current Result and V1 Record
+
+## Current result — integrated 2026-10-29
+
+The working implementation is [Operational_Cosmology](../Operational_Cosmology/); the [cosmology ledger](../README.md) records its assumptions, equations and current results. The preserved $q=2$ map is embedded in the general constitutive family
+
+$$
+\widehat n_{C,F}=p^q,\qquad
+p=A^{-3/(q+3)},\qquad a_F=A^{q/(q+3)},\qquad
+\widehat n_{C,\mathrm{op}}=p^3\widehat n_{C,F}=A^{-3},\qquad q>0.
+$$
+
+At the adopted fiducial background, `generate_ijmpd_figures_and_verify.py` gives $r_s(z_*)=144.449\,\mathrm{Mpc}$, $r_d=147.109\,\mathrm{Mpc}$, $100\theta_*=1.04152$, and $\ell_A=301.637$. The Doran–Lilley phase shifts $(0.268445,0.220258,0.301390)$ give the semi-analytic TT peak positions $(220.66,536.84,814.00)$.
+
+The growth solution has $D_+(1)=0.78792299616365$ and $f(0)=0.52728$. Its matter-era series is $f=1-(6/11)\epsilon-(270/2057)\epsilon^2+O(\epsilon^3)$ for $\epsilon=1-\Omega_m$, giving $\gamma=6/11+(15/2057)\epsilon+O(\epsilon^2)$. The six-point RSD comparison gives $\chi^2_{\mathrm{diag}}=7.096$ and $\chi^2_{\mathrm{cov}}=7.163$, including the published BOSS DR12 $3\times3$ correlation block. These values replace the V1 sound-horizon, acoustic-phase and diagonal-only RSD figures below.
+
+The current clock dictionary assigns $13.7965\,\mathrm{Gyr}$ to operational proper age and $9.3632\,\mathrm{Gyr}$ to foundation coordinate age. The $24.580\,\mathrm{Gyr}$ integral belongs to the $\beta_{\mathrm{asm}}=1$ effective gas-processing model. Intrinsic stellar aging and gas assembly have separate response exponents.
+
+The relative-clock observable $Q(z)=H_{\mathrm{CC}}(z)D_H(z)/r_d=(c_0/r_d)(1+z)^{-\kappa}$ measures $\kappa=3\beta_{\mathrm{stel}}/(q+3)$ through its logarithmic slope. The 20-chronometer + four-radial-BAO fit gives $\widehat\kappa=0.104^{+0.215}_{-0.205}$, $\chi^2_{\min}/\mathrm{dof}=8.739/19$, and $\Delta\chi^2(\kappa=0)=0.251$. Full input and covariance provenance is stored in `Operational_Cosmology/relative_clock_observational_inputs.json`.
+
+## Historical V1 record
+
+The sections below preserve the earlier derivation and its recorded checks. Its $q=2$ charge-volume identity and analytic growth basis remain part of the current construction; the updated numerical values and time dictionary above govern current use. The archived JSON and recorded hashes preserve the original run; the verifier labels reruns `HISTORICAL_REFERENCE` and writes them to `cosmological_bao_cmb_acoustic_peaks_and_lss_growth_historical_rerun.json`.
 
 - **Gate ID:** `REFG_COSMOLOGICAL_BAO_CMB_ACOUSTIC_PEAKS_AND_LSS_GROWTH_V1`
-- **Status:** `PASS` (`19/19` verification checks passed)
-- **Verifier Script:** `verify_cosmological_bao_cmb_acoustic_peaks_and_lss_growth.py` (`SHA-256: ed5b07996a4240823d8e9ffd5c75fda31f0380dfa6cd8074cd12aeae980d2c5a`)
+- **Status:** `HISTORICAL_REFERENCE` (recorded V1 check result: `19/19`)
+- **Verifier Script:** `verify_cosmological_bao_cmb_acoustic_peaks_and_lss_growth.py` (recorded V1 source `SHA-256: ed5b07996a4240823d8e9ffd5c75fda31f0380dfa6cd8074cd12aeae980d2c5a`; current verifier carries the historical-status label)
 - **Result Artifact:** `cosmological_bao_cmb_acoustic_peaks_and_lss_growth_result.json` (`SHA-256: 44e77ffa2a1ffed3a412bbee3090a7a710270bc1d7cfed612fe6712d0af0cdc0`)
-- **Monograph Sections Closed:** §3.3 (Cosmological Scale: Foundation Expansion and Internal Readout), §6.4.2.3 (Falsification Criterion 2.3: CMB Anisotropy, BAO $100\,h^{-1}\text{ Mpc}$ Standard Ruler, and LSS Growth), and Research Program Status Item 10.
+- **Historical monograph targets:** §3.3, §6.4.2.3 and Research Program Status Item 10; current status is recorded in the cosmology ledger linked above.
 
 ---
 

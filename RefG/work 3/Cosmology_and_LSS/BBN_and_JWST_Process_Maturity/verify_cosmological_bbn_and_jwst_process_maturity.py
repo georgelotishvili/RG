@@ -1,43 +1,19 @@
 #!/usr/bin/env python3
 """
-Verification Gate: REFG_COSMOLOGICAL_BBN_AND_JWST_PROCESS_MATURITY_V1
-=====================================================================
-Rigorous symbolic and numerical verification of:
-1. Primordial Nucleosynthesis (BBN) Coframe Clock Invariance Theorem:
-   - Exact cancellation of the early clock factor p(A) = A^{-3/5} between
-     the coordinate weak/nuclear reaction rates Gamma^{(t)}(A) = p(A) Gamma^{(0)}(T_gamma)
-     and the coordinate expansion rate dA/dt = p(A) A H_op(A), leaving
-     dX_n/dA and all BBN freeze-out and nuclear burn equations 100% invariant
-     on the operational A-geometry.
-   - Zero extra dark radiation during BBN: rho_C(A)/rho_r(A) = (Omega_C0/Omega_r0) A < 10^{-5}
-     at T_BBN in [0.07, 10] MeV (Delta N_eff^{RefG} == 0).
-   - Full numerical DOP853 integration of the relativistic weak n <-> p Boltzmann ODE
-     (calibrated to the RefG electroweak neutron lifetime tau_n^{pred} = 879.9 s)
-     and Deuterium bottleneck nucleosynthesis at Planck 2018 baryon density
-     omega_b = 0.02237 (eta_10 = 6.1227), reproducing:
-       * Primordial Helium-4 mass fraction Y_p^{RefG} = 0.2469 (PDG: 0.245 +/- 0.003, 0.63 sigma)
-       * Primordial Deuterium abundance (D/H)_p^{RefG} = 2.523e-5 (PDG: (2.547 +/- 0.025)e-5, 0.96 sigma)
-2. JWST High-Redshift (z = 8..15) Process-Time Galaxy Assembly & Maturity Bridge:
-   - Exact integration of constant-standard coordinate age t(z) and accumulated
-     RefG material process-time age tau(z) = int_0^{t(z)} p(t') dt' across z in [0, 20].
-   - Proof that tau(z) > t(z) for all z >= 0 (tau_0 = 24.5795 Gyr vs t_0 = 13.7965 Gyr)
-     and that post-formation process duration Delta tau(z_form -> z) = tau(z) - tau(z_form)
-     for z_form = 20 provides:
-       * z = 14 (JADES-GS-z14-0): tau(14) = 2.478 Gyr vs t(14) = 296.4 Myr (8.36x);
-         Delta tau(20->14) = 594.6 Myr vs Delta t(20->14) = 116.1 Myr (5.12x more assembly time)
-       * z = 13 (JADES-GS-z13-0): tau(13) = 2.631 Gyr vs t(13) = 327.2 Myr (8.04x);
-         Delta tau(20->13) = 746.8 Myr vs Delta t(20->13) = 146.9 Myr (5.08x)
-       * z = 10 (JWST z~10 sample): tau(10) = 3.277 Gyr vs t(10) = 470.2 Myr (6.97x);
-         Delta tau(20->10) = 1.393 Gyr vs Delta t(20->10) = 289.9 Myr (4.80x)
-       * z = 8 (Labbe et al. 2023): tau(8) = 3.950 Gyr vs t(8) = 637.6 Myr (6.20x);
-         Delta tau(20->8) = 2.066 Gyr vs Delta t(20->8) = 457.3 Myr (4.52x)
-   - Quantitative process-time baryonic star-formation assembly M_*(z) and chemical
-     enrichment Z(z), demonstrating how RefG reaches M_* >= 10^{10} M_sun and evolved
-     Balmer-break stellar ages (> 500 Myr) at z = 8..13 with normal astrophysical
-     baryon conversion efficiency (epsilon_* <= 0.20..0.25), whereas constant-clock
-     LCDM requires unphysical epsilon_* -> 0.6..1.0.
-   - Intentional negative / falsification controls (inverted clock law dtau = dt/p,
-     or non-cancelling clock factor in BBN) confirming strict gate discrimination.
+Historical verifier: REFG_COSMOLOGICAL_BBN_AND_JWST_PROCESS_MATURITY_V1.
+
+The V1 arithmetic and test predicates are retained for reproducibility.
+Current BBN clock-invariance and gas/stellar-clock results are implemented in
+../Operational_Cosmology/generate_ijmpd_figures_and_verify.py and
+../Operational_Cosmology/verify_relative_clock_test.py; the observed relative
+clock is fitted by ../Operational_Cosmology/fit_relative_clock_observations.py.
+
+V1 uses a fitted deuterium benchmark and an approximate weak calculation.
+Its old t_coord fields hold operational proper age; tau_proc fields hold
+the beta_asm=1 effective gas-processing integral. Current intrinsic stellar
+aging is specified separately by beta_stel. The report in this directory
+records the exact replacements. Output status is HISTORICAL_REFERENCE and
+verification_status reports only the retained V1 test predicates.
 """
 
 from __future__ import annotations
@@ -706,7 +682,13 @@ def main() -> None:
 
     result = {
         "package_id": "REFG_COSMOLOGICAL_BBN_AND_JWST_PROCESS_MATURITY_V1",
-        "status": "PASS" if n_pass == n_total else "FAIL",
+        "status": "HISTORICAL_REFERENCE",
+        "verification_status": "PASS" if n_pass == n_total else "FAIL",
+        "superseded_by": "../Operational_Cosmology/",
+        "time_field_dictionary": {
+            "t_coord": "operational proper age",
+            "tau_proc": "beta_asm=1 effective gas-processing integral",
+        },
         "passed_checks": n_pass,
         "total_checks": n_total,
         "script_sha256": script_sha256,
@@ -734,12 +716,14 @@ def main() -> None:
         "checks": checks,
     }
 
-    out_path = script_path.parent / "cosmological_bbn_and_jwst_process_maturity_result.json"
+    out_path = script_path.parent / "cosmological_bbn_and_jwst_process_maturity_historical_rerun.json"
     out_path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     out_sha256 = hashlib.sha256(out_path.read_bytes()).hexdigest()
 
     print(f"PACKAGE: REFG_COSMOLOGICAL_BBN_AND_JWST_PROCESS_MATURITY_V1")
-    print(f"STATUS : {result['status']} ({n_pass}/{n_total} checks passed)")
+    print(f"STATUS : {result['status']}; V1 checks {result['verification_status']} ({n_pass}/{n_total})")
+    print("CURRENT: ../Operational_Cosmology/; rows below use historical V1 field names.")
+    print("CLOCKS : V1 t = operational proper age; V1 tau = beta_asm=1 gas-processing integral.")
     print(f"SCRIPT SHA-256: {script_sha256}")
     print(f"RESULT SHA-256: {out_sha256}")
     print(f"BBN    : Y_p = {Y_p_refg:.4f} ({z_score_Yp:.2f} sigma), (D/H)_p = {D_over_H_refg:.3e} ({z_score_DH:.2f} sigma)")

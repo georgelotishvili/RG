@@ -1,5 +1,164 @@
 # Work 3 Cosmology and LSS Ledger
 
+## Operational cosmology integration — 2026-10-29
+
+The current operational-cosmology calculation is maintained in
+`Operational_Cosmology/`. It consolidates the scale reconstruction, cold-phase
+current, reaction-clock invariance, acoustic and growth calculations, and
+stellar/assembly chronometry in one reproducible working package.
+
+### Current equations and results
+
+The homogeneous operational geometry uses `A=a_F/p`, `dτ=p dt`, and
+`1+z=A^(-1)`, with `p=sqrt(P_F/P_F0)` and present scales normalized to one.
+The same conserved phase charge has densities related by
+`nHat_C,op=p^3 nHat_C,F`. The vacuum-free cold branch has
+`rho_C=mu_C,0 n_C,op`, `P_C=0`, and zero rest-frame sound speed and scalar
+anisotropic stress. Its homogeneous and linear-scalar source is pressureless
+matter in the operational Einstein equations.
+
+The canonical closure `nHat_C,F=p^2` belongs to the comparison family
+`nHat_C,F=p^q`, `q>0`. Charge conservation gives
+
+```text
+p = A^[-3/(q+3)],       a_F = A^[q/(q+3)],
+nHat_C,F = A^[-3q/(q+3)],
+nHat_C,op = p^(q+3) = A^(-3).
+```
+
+At fixed operational actions, dimensionless couplings, present densities and
+initial conditions, the background and cold linear-scalar evolution share
+this operational dilution for all `q>0`. The canonical `q=2` case retains
+`nHat_C,F=P_F/P_F0`; the general family is a constitutive comparison.
+
+For a local reaction of order `m>=1`, the volume and clock conversion is
+
+```text
+lambda_m,F,t = p^[3(m-1)+1] lambda_m,op,τ,
+n_F = p^(-3) n_op,
+lambda_m,F,t n_F^(m-1) / (p A H_A)
+    = lambda_m,op,τ n_op^(m-1) / (A H_A).
+```
+
+Thus abundance evolution with respect to `A` is coframe invariant. The
+Born weak-rate and reduced deuterium-destruction integrations verify this
+identity numerically. Their specified inputs give `2X_n=0.253173/0.253303`
+for neutron lifetimes `877.75/878.4 s`, and reduced-system `D/H=1.8250e-5`.
+These quantities describe the named kinetic systems; the earlier V1 abundance
+benchmark is retained in its historical report.
+
+The current acoustic calculation gives `r_s(z_*)=144.449 Mpc`,
+`r_d=147.109 Mpc`, and peak estimates `(220.66,536.84,814.00)` from the
+Doran–Lilley phase prescription. The growth expansion is
+`f=1-(6/11)e-(270/2057)e^2+O(e^3)` and
+`gamma=6/11+(15/2057)e+O(e^2)`, where `e=1-Omega_m`.
+The six-point RSD comparison has `chi2=7.163` with the BOSS covariance
+block (`7.096` in the diagonal comparison); the other listed measurements
+use the independent-error prescription recorded in the numerical ledger.
+
+### Clock dictionary and observational test
+
+For the canonical reconstruction and the package's fiducial background:
+
+| Quantity | Definition | Present value |
+|---|---|---:|
+| Operational proper age | `Delta_tau=integral dA/(A H_A)` | 13.7965 Gyr |
+| Foundation coordinate age | `Delta_t=integral dA/(p A H_A)` | 9.3632 Gyr |
+| Gas-processing upper-envelope time | `tau_eff(beta_asm=1)=integral p dτ` | 24.580 Gyr |
+
+Stellar aging is parameterized by `dτ_stel=p^beta_stel dτ`, with
+`beta_stel=0` on the universal local-clock branch. Halo gas depletion uses
+its own effective exponent `beta_asm`. The two clocks have separate
+observational roles. The fixed-background 20-point stellar-clock fit gives
+`beta_stel=-0.025 +/- 0.113`; the joint CC–BAO test below also fits the
+expansion shape and normalization.
+
+Radial BAO and stellar chronometry at a common redshift give
+
+```text
+Q(z) = H_CC(z) D_H(z)/r_d = (c0/r_d)(1+z)^(-kappa),
+kappa = 3 beta_stel/(q+3).
+```
+
+The logarithmic slope removes the constant ruler/calibration normalization.
+For matched-redshift log data `y=a*1-kappa*x`, `x=ln(1+z)`, and positive
+definite total covariance `C`, define
+
+```text
+W = C^(-1),
+P = W-W*1*(1^T*W*1)^(-1)*1^T*W,
+kappa_hat = -(x^T*P*y)/(x^T*P*x),
+Var(kappa_hat) = 1/(x^T*P*x).
+```
+
+The observed 20 CC and four radial BAO measurements occupy different redshift
+grids. Their working implementation fits them in native measurement space
+with a positive quadratic reconstruction of `ln H_CC`, free normalizations,
+and profile-likelihood intervals; linear and cubic reconstructions supply
+the recorded sensitivity comparison. The BAO sample uses DR12 `z=0.38,0.51`
+and DR16 `z=0.698,1.48`, with the released marginal radial covariance.
+The 20 CC errors use the frozen diagonal compilation. This data model yields
+
+```text
+kappa_hat = 0.104 (+0.215, -0.205),       95% interval [-0.288,0.536],
+beta_stel_hat(q=2) = 0.173 (+0.359, -0.341),
+chi2_min / nominal_dof = 8.739 / 19,
+Delta_chi2(kappa=0) = 0.251.
+```
+
+The fitted interval includes the universal operational clock. The measured
+combination is `kappa`; converting it to `beta_stel` specifies `q`.
+
+### Reproduction and integration record
+
+- Working sources: [background, kinetics, acoustics and growth](Operational_Cosmology/generate_ijmpd_figures_and_verify.py),
+  [q-family, reaction orders and GLS](Operational_Cosmology/verify_relative_clock_test.py),
+  [observed relative-clock fit](Operational_Cosmology/fit_relative_clock_observations.py).
+- Numerical records: [main ledger](Operational_Cosmology/verification_summary.json),
+  [symbolic/GLS ledger](Operational_Cosmology/relative_clock_test_summary.json),
+  [observational inputs and covariance](Operational_Cosmology/relative_clock_observational_inputs.json),
+  [fit results](Operational_Cosmology/relative_clock_observations.json).
+- Provenance: these seven files import the reviewed IJMPD computational package
+  on 2026-10-29. The three programs and frozen observational input retain their
+  byte hashes; the three result ledgers retain identical JSON content with
+  normalized line endings. The JSON ledgers retain
+  script hashes, input sources, data hashes and numerical assumptions.
+  Future development belongs in this working package; the article snapshot
+  remains fixed.
+- Integration claim: `W3_OPERATIONAL_COSMOLOGY_INTEGRATION_2026_10_29`;
+  mathematical scope is homogeneous expansion, cold linear-scalar evolution,
+  common-coframe reactions and the stated clock estimators. Exact identities,
+  numerical regressions and observational fit compatibility retain their
+  respective evidence types in the ledgers.
+- Acceptance: working-source hashes match the imported ledgers; the q/m/GLS
+  regression and observational fit reproduce their stored results; equations,
+  clock definitions and current numerical summaries agree across the working
+  reports and both intuitive texts. A mismatch fails the integration check.
+- The earlier BBN/JWST and BAO/CMB/LSS reports retain their original results
+  under `Historical V1 record`, preceded by the current interpretation and
+  numerical replacements. Their legacy verifiers identify historical reruns.
+- Integration verification on 2026-10-29 reproduced 632 stored symbolic and
+  numerical values across the six main calculation sections, passed the
+  13 q/m/GLS checks (including 216 synthetic recoveries), and passed the
+  10 observational-fit checks with the stored profile intervals reproduced.
+  Source and frozen-input hashes match; the three result ledgers match as
+  parsed JSON objects.
+
+Run from `Operational_Cosmology/`:
+
+```text
+python -B verify_relative_clock_test.py
+python -B fit_relative_clock_observations.py
+python -B generate_ijmpd_figures_and_verify.py
+```
+
+The first two commands check the working package without writing outputs.
+The third regenerates its main ledger and three figures in that same working
+directory. The IJMPD article directory is outside every output path.
+
+The following W3-40–W3-55 sections preserve the development contracts and
+their original scope; the current consolidated results are recorded above.
+
 ## Covariant-medium integration boundary
 
 The author's static clock--material-label--`H` action is now registered in
@@ -21,7 +180,7 @@ relation is `eta_F a_F^3=1`. These are two representations of one charge,
 not additional sources. The established selected map `p=A^(-3/5)` is
 unchanged by the static-action integration.
 
-## Current account
+## Foundational development record (W3-40–W3-50)
 
 W3-40 supplies the reduced scale dictionary for the cosmology branch. Its
 fixed comoving link count and growing foundation link length define a selected

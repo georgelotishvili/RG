@@ -4,9 +4,15 @@ verify_cosmological_bao_cmb_acoustic_peaks_and_lss_growth.py
 ============================================================
 Gate ID: REFG_COSMOLOGICAL_BAO_CMB_ACOUSTIC_PEAKS_AND_LSS_GROWTH_V1
 
-Closes the quantitative cosmological observable bridge of Refractive Gravity
-(RefG) on the operational geometry A = a/p = a^(5/2) (§3.3, Falsification
-Criterion 2.3 in §6.4.2.3, and Status Item 10 of the RefG Monograph):
+Historical V1 verifier on the operational geometry A = a/p = a^(5/2).
+Its arithmetic and predicates are retained for reproducibility. Current
+sound-horizon normalization, Doran-Lilley phases, covariance-aware RSD fit,
+and proper/foundation/assembly clock dictionary are implemented in
+../Operational_Cosmology/generate_ijmpd_figures_and_verify.py. The report in
+this directory records the replacements. Output status is
+HISTORICAL_REFERENCE; verification_status describes the retained V1 tests.
+
+Historical calculation inventory:
 
   Part 1: Operational Scale Reconstruction (a = A^(2/5), p = A^(-3/5),
           eta_F = P_F/P_F0 = A^(-6/5)), Exact Volume Jacobian
@@ -763,11 +769,17 @@ def main() -> None:
     status = "PASS" if passed_count == total_count else "FAIL"
 
     script_path = Path(__file__).resolve()
-    result_path = script_path.parent / "cosmological_bao_cmb_acoustic_peaks_and_lss_growth_result.json"
+    result_path = script_path.parent / "cosmological_bao_cmb_acoustic_peaks_and_lss_growth_historical_rerun.json"
 
     output: Dict[str, Any] = {
         "gate_id": "REFG_COSMOLOGICAL_BAO_CMB_ACOUSTIC_PEAKS_AND_LSS_GROWTH_V1",
-        "status": status,
+        "status": "HISTORICAL_REFERENCE",
+        "verification_status": status,
+        "superseded_by": "../Operational_Cosmology/",
+        "time_field_dictionary": {
+            "t0_foundation_coord_age_Gyr": "operational proper age",
+            "tau0_process_age_Gyr": "beta_asm=1 effective gas-processing integral",
+        },
         "passed_checks": passed_count,
         "total_checks": total_count,
         "script_sha256": sha256_of_file(script_path),
@@ -781,7 +793,9 @@ def main() -> None:
     result_path.write_text(json.dumps(output, indent=2, sort_keys=False) + "\n", encoding="utf-8")
     result_sha256 = sha256_of_file(result_path)
 
-    print(f"[REFG_COSMOLOGICAL_BAO_CMB_ACOUSTIC_PEAKS_AND_LSS_GROWTH_V1] Status: {status} ({passed_count}/{total_count} PASS)")
+    print(f"[REFG_COSMOLOGICAL_BAO_CMB_ACOUSTIC_PEAKS_AND_LSS_GROWTH_V1] HISTORICAL_REFERENCE; V1 checks: {status} ({passed_count}/{total_count})")
+    print("CURRENT: ../Operational_Cosmology/; rows below retain historical V1 field names.")
+    print("CLOCKS : V1 t = operational proper age; V1 tau = beta_asm=1 gas-processing integral.")
     print(f"Script SHA-256 : {output['script_sha256']}")
     print(f"Result SHA-256 : {result_sha256}")
     print(
