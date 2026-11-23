@@ -1,136 +1,28 @@
-# Local assistant/tooling state
-.claude/
-CLAUDE.md
-council.md
-COUNCIL.md
+# Local assistant rules and internal constitution
+.agents/
 CODES.md
-Theory_Canon.md
 
-# Drafts, internal research governance, working notes, and legacy material
-# not included in the public/Zenodo snapshot
-OLD/
-დამუშავება/
-RefG-GR/
-Intuitive.md
-იდეა.txt
-რეზერვი.md
-პრომპტი გემინი.md
-Intuitive_Article_Editorial_Guide.md
-Physics_English_Georgian_Dictionary.md
-BMP.md
-# Our analysis and executable checks, not the third-party article copy.
-!/RefG/work 3/Strong_Field/W3-92_Covariant_Medium_Integration/BMP.md
-Dictionary.txt
-RefG_GE_განვითარების_გეგმა.md
-დვალი.md
-111.pdf
-intuitive/111/
-ხარისხი.md
-იდეა.md
-idea.txt
-RefG_EN.docx
-Intuitive_Article_აღდგენის_რუკა.md
-RefG_ka.md
-პოსტი.txt
-Intuitive_Article_GE.docx
-ENGLISH_TRANSLATION_PROMPT.md
-Intuitive_Article_EN.pdf
-Intuitive_Article - ძველი.md
-სტატია - Copy.md
-Intuitive_Article დედანი.md
-Intuitive_Theory_Old.md
-სხვა სტატიები/
-სტატიები/
-figures/
-!intuitive/figures/
-intuitive/figures/*
-!intuitive/figures/logo.pdf
-!intuitive/figures/figure_3.pdf
-!intuitive/figures/figure_3_v2.png
-!intuitive/figures/sparc_rar_real_validation.png
-# Legacy computational workspace: excluded in full
-/RefG/work/
-
-artikle/*
-!artikle/article_ge.md
-!artikle/article_en.tex
-!artikle/GERG/
-artikle/GERG/*
-!artikle/GERG/RefG_EN.tex
-
-# Python caches and test/build artifacts
-/tmp/
+# Python caches and environments
 __pycache__/
 *.py[cod]
 *.tmp
-*$py.class
-*.so
-.Python
 .pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-htmlcov/
-build/
-dist/
-*.egg-info/
-
-# Virtual environments
 .venv/
 venv/
-env/
 
-# OS/editor and LaTeX build noise
+# LaTeX build artifacts
 *.aux
 *.bbl
 *.blg
 *.log
 *.out
 *.toc
-*.lof
-*.lot
 *.fls
 *.fdb_latexmk
 *.synctex.gz
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-.idea/
-.vscode/
 
-# RefG work 3 generated outputs
-# Internal oscillon/reference diagnostic; excluded from publication exports
-/RefG/work 3/Strong_Field/W3-74_Oscillon_Tidal_Source_Response/oscillon_reference_diagnostic.md
-/RefG/work 3/Strong_Field/W3-74_Oscillon_Tidal_Source_Response/verify_oscillon_reference_diagnostic.py
-# W3-92 research reports and source code are versioned.
-/RefG/work 3/**/*.json
-/RefG/work 3/**/*.png
-# Pinned inputs required to reproduce W3-92 diagnostics.
-!/RefG/work 3/Strong_Field/W3-64_Einstein_Continuation/w3_64_result.json
-!/RefG/work 3/Strong_Field/W3-65_First_Turning_Point/w3_65_result.json
-!/RefG/work 3/Strong_Field/W3-66_Physical_Radial_Mode/w3_66_result.json
-!/RefG/work 3/Cosmology_and_LSS/Expansion_Relaxation_Causal_Lock/w3_40_result.json
-!/RefG/work 3/Genesis_Scenario/w3_37_result.json
-!/RefG/work 3/Genesis_Scenario/w3_38_result.json
-!/RefG/work 3/Genesis_Scenario/w3_39_result.json
-!/RefG/work 3/Strong_Field/W3-92_Covariant_Medium_Integration/action_derived_c2_interior_closure_result.json
-!/RefG/work 3/Galactic_Dynamics/covariant_galactic_bridge_result.json
-!/RefG/work 3/Galactic_Dynamics/grand_unified_action_a0_and_cluster_bridge_result.json
-!/RefG/work 3/Lagrangian_Formulation/Oscillon_Spectrum_and_Gauge_Transposition/oscillon_spectrum_and_gauge_transposition_result.json
-!/RefG/work 3/Lagrangian_Formulation/Spinor_Dirac_G2_and_Koide_Radiative_Bridge/spinor_dirac_g2_and_koide_radiative_bridge_result.json
-!/RefG/work 3/Lagrangian_Formulation/SU3_Color_Quark_Charge_and_Electroweak_Bridge/su3_color_quark_charge_and_electroweak_bridge_result.json
-!/RefG/work 3/Strong_Field/W3-92_Covariant_Medium_Integration/strong_field_eht_shadow_qnm_and_echo_bridge_result.json
-!/RefG/work 3/Cosmology_and_LSS/BAO_CMB_Acoustic_Peaks_and_LSS_Growth/cosmological_bao_cmb_acoustic_peaks_and_lss_growth_result.json
-!/RefG/work 3/Cosmology_and_LSS/BBN_and_JWST_Process_Maturity/cosmological_bbn_and_jwst_process_maturity_result.json
-!/RefG/work 3/Lagrangian_Formulation/Gravitational_Waves_and_Binary_Pulsar_Quadrupole/gravitational_waves_and_binary_pulsar_quadrupole_result.json
-!/RefG/work 3/Lagrangian_Formulation/Nucleon_Mass_and_Baryon_Magnetic_Moments/nucleon_mass_and_baryon_magnetic_moments_result.json
-!/RefG/work 3/Lagrangian_Formulation/Fine_Structure_Constant_Topological_Impedance/fine_structure_constant_topological_impedance_result.json
-!/RefG/work 3/Strong_Field/W3-92_Covariant_Medium_Integration/rotating_horizonless_kerr_and_collapse_arrest_result.json
-!/RefG/work 3/Cosmology_and_LSS/CMB_Silk_Damping_and_Matter_Power_Spectrum/cmb_silk_damping_and_matter_power_spectrum_result.json
-!/RefG/work 3/Strong_Field/W3-92_Covariant_Medium_Integration/core_eos_and_compactness_fixation_result.json
-!/RefG/work 3/Lagrangian_Formulation/Quark_Mass_Hierarchy_CKM_and_Neutrino_PMNS_Bridge/quark_mass_hierarchy_ckm_and_neutrino_pmns_bridge_result.json
-!/RefG/work 3/Lagrangian_Formulation/Nodal_Lattice_Continuum_Gravity_and_QCD_Scale_Bridge/nodal_lattice_continuum_gravity_and_qcd_scale_bridge_result.json
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
