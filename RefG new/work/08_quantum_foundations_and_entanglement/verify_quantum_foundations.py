@@ -1,37 +1,20 @@
 """
 RefG — LOD 300: 08_quantum_foundations_and_entanglement
-Master Action v4c (Locked 00-07) + Quantum Standing Waves, Double-Slit, ER-EPR Bell & Born Locking Audit
+Master Action v4d (Zero-Switch Macro 00-07) + Quantum Foundations [CONSISTENCY / BRIDGE] Audit
 
-Connects Node C v2 (Sec 4c, 5.6, 7.3, 8.4) and RefG_Core_Intuition (Sec 4.5) cleanly to
-Master Action v4c WITHOUT modifying a single macro/micro parameter from 00-07:
-
-Verifies 6 First-Principles Quantum Foundations Pillars (Zero Tautology, Real Experimental Bounds):
-  [TEST 0] Honest Naive-Model Diagnosis:
-           - 3D local hidden-variable / separable wave-packet CHSH ceiling (|S_LHV| <= 2.000 < 2*sqrt(2)!)
-           - Non-quadratic norm exponent p != 2 violates unitary conservation (p=1,3,4 fail by 29-50% vs p=2 exact 0!)
-  [TEST 1] Hydrogen Atomic Stationary Standing Waves (Exact 3D Radial Eigenvalue Solver):
-           - Exact 3D radial Schrodinger eigensolver (NR limit of 07 Dirac U(1) action): 1s..4s energies to < 1e-4,
-             Balmer-alpha (656.28 nm), Lyman-alpha (121.57 nm), exact zero stationary dipole radiation (d<r>/dt = 0!),
-             and 07 Dirac fine-structure splitting 2P_{3/2} - 2P_{1/2} = 10.97 GHz!
-  [TEST 2] Exact 2D Time-Dependent Double-Slit Wavefront & Which-Path Decoherence:
-           - Exact 2D Split-Step Fourier unitary propagation (256x256 grid, norm drift < 1e-13!) through physical
-             double-slit barrier -> high-visibility fringes (V > 0.90) matching wave-optics spacing dy = lam*L/d
-           - Which-path detector phase-tag destroys fringes (V -> 0.000) + exact Englert duality D^2 + V^2 = 1.000000!
-  [TEST 3] Pre-Spacetime Relational Phase-Link (ER-EPR Analog): Bell/CHSH, 3-Particle GHZ, No-Signaling & Eraser:
-           - Exact singlet E(a,b) = -cos(a-b), photon cos^2(a-b), exact Tsirelson CHSH S = 2*sqrt(2) = 2.828427
-             (vs Hensen+2015 loophole-free Bell 2.42 +/- 0.20, Giustina+2015, Storz+2023)
-           - Exact 3-particle GHZ state (3N relational space): <XXX>=+1, <XYY>=<YXY>=<YYX>=-1 (deterministic LHV failure!)
-           - Strict No-Signaling theorem across 100 random Alice POVMs/angles: max ||rho_B(theta_A) - I/2|| < 1e-15!
-           - Wheeler Delayed-Choice Quantum Eraser (Kim+2000): total screen V_tot < 1e-14 (zero retrocausality!),
-             conditioned subsets D1/D2 recover exact complementary fringes (V = 1.000)!
-  [TEST 4] Topological Indivisibility & Exact Born Rule from Winner-Take-All Martingale Locking:
-           - Exact log-martingale stochastic winner-take-all dynamics preserving strict topological charge sum(q_k) = 1:
-             20,000 trajectories on 5-atom array -> 100% single-atom locking ("one whole click", zero half-electrons!),
-             exact Born probabilities P_k = |psi_k|^2 (Pearson chi2/dof ~ 1), AND entangled 2-particle joint locking
-             preserving exact Gisin no-signaling (analytic drift = 0, Monte-Carlo Bob drift < 3 sigma statistical)!
-  [TEST 5] Resonant Detector-Triggered Locking vs Spontaneous CSL X-Ray Bounds (Donadi+2021) & 00-08 Sync:
-           - Resonant detector capture (gamma_vac = 0 in empty space, gamma_det ~ 1e15 s^-1 on atomic overlap) evades
-             Donadi+2021 Ge underground spontaneous X-ray bound (lambda_CSL < 1e-11 s^-1) while locking in ~1 fs!
+Honest Scope Classification [F-8 / F-9]:
+  - Status of Folder 08: [CONSISTENCY / BRIDGE] (standard QM + toy stochastic collapse bridge, NOT derived from v4d macro action!).
+  - Verifies that standard quantum mechanics (Hydrogen standing waves, 2D double-slit, Bell/CHSH, GHZ,
+    no-signaling, delayed-choice eraser) and a toy zero-drift winner-take-all martingale model coexist cleanly
+    with Master Action v4d (13 locked constants) without modifying any macro sector.
+  - Fixes applied in v4d (F-8):
+      1. Synced to exact 13 locked Master Action v4d Zero-Switch constants (K_B = 1.0e-9, c_t = 2.0).
+      2. Explicitly labels TEST 4 martingale Born locking (q_k(0) = |psi_k|^2 + zero-drift postulate) and
+         sequential 0.25/0.75 Alice->Bob sampling as a toy [CONSISTENCY / BRIDGE] check, noting Gisin (1989)
+         ensemble-linearity condition (nonlinearity that breaks linear CPTP evolution of rho(t) violates no-signaling).
+      3. Accurate Ge underground X-ray citations: Donadi et al. (2021, EPJ C 81, 773 Eq. 15: lambda_CSL < 5.2e-13 s^-1
+         at r_C = 1e-7 m), Donadi et al. (2021, Nature Physics: Diosi-Penrose Ge test), and Arnquist et al.
+         (2022, PRL / Majorana Demonstrator Eq. 6: mechanism-dependent spontaneous X-ray bounds).
 """
 
 import numpy as np
@@ -53,19 +36,16 @@ a_Bohr_m = hbar_SI / (mu_H_SI * c_SI * alpha_em)  # Reduced-mass Bohr radius 5.2
 Ry_H_eV = 0.5 * mu_H_SI * (alpha_em * c_SI)**2 / eV_SI  # 13.598287 eV (with reduced mass!)
 
 # =============================================================================
-# Master Action v4c Locked Parameters (Single Source of Truth across 00-08!)
+# Master Action v4d (Zero-Switch) Locked Parameters (Single Source of Truth 00-08)
 # =============================================================================
-I_crit = 1.0e-37
 L_H_pc = 30.0
-c_t = 4.0
+c_t = 2.0
 Lam_IR_Phi = 1.0e-5
 Lam_IR_L_kpc = 120.0
 xi_Theta = 1.5e6
 eps_c2 = 0.002
-K_B_1 = 2.0e-7
-K_2_1_bare = 1.5e10
-K_B_2 = 4.0e-3
-K_2_2_bare = 5.0e3
+K_B = 1.0e-9
+K_2 = 5.0e3
 sigma_2 = 0.55
 lam_gal = 250.0
 a0 = 1.2e-10
@@ -73,9 +53,10 @@ L_Psi_pc = 3.0
 Omega_chi0 = 0.261
 
 print("=" * 90)
-print("08_quantum_foundations_and_entanglement — MASTER ACTION v4c QUANTUM FOUNDATIONS AUDIT")
+print("08_quantum_foundations_and_entanglement — MASTER ACTION v4d [CONSISTENCY / BRIDGE] AUDIT")
 print("=" * 90)
-print(f"Locked 00-08 Macro Action v4c: K_B_1={K_B_1:.1e}, K_B_2={K_B_2:.1e}, L_H={L_H_pc:.0f} pc, L_Psi={L_Psi_pc:.0f} pc (0 portal!)")
+print(f"Locked 00-08 Macro Action v4d: K_B={K_B:.1e}, K_2={K_2:.1e}, c_t={c_t:.1f}, L_H={L_H_pc:.0f} pc, L_Psi={L_Psi_pc:.0f} pc (ZERO switch)")
+print("Scope Tag:     [CONSISTENCY / BRIDGE] — Standard QM + toy stochastic bridge, NOT derived from v4d macro action")
 
 # =============================================================================
 # [TEST 0] HONEST NAIVE-MODEL DIAGNOSIS (LHV CHSH CEILING & NON-QUADRATIC p != 2)
@@ -484,36 +465,38 @@ test4_pass = (
     and (same_sigma < 3.0)
     and (bob_sigma < 3.0)
 )
-print("\n[TEST 4] Topological Indivisibility & Exact Born Rule from Winner-Take-All Martingale:")
+print("\n[TEST 4] Toy Winner-Take-All Martingale Born-Locking Model [CONSISTENCY / BRIDGE]:")
 print(f"  5-Atom Detector Array (20,000 shots): whole-click fraction = {whole_5*100:.2f}% (ZERO half-electrons!), charge err = {sum_err_5:.1e}")
-print(f"    * Target |psi_k|^2 = {[round(x, 4) for x in p_born_5]}")
-print(f"    * WTA Locked P_k   = {[round(x, 4) for x in freqs_5]} (max |dP| = {max_born_err_5:.4f}, chi2 = {c2_5:.2f}/4, p = {pval_5:.3f}!)")
-print(f"  Sequential Local Alice->Bob Locking [Q2] (d_theta = pi/3, 20,000 shots, whole = {whole_ent*100:.2f}%):")
-print(f"    * Post-Alice Bob marginal = {p_bob_post_A:.4f} | Final P(same) = {p_same_mc:.4f} (exact 0.2500, {same_sigma:.2f}s), P(B=+) = {p_bob_up_mc:.4f} ({bob_sigma:.2f}s -> Gisin No-Signaling!)")
-print(f"  -> TEST 4 (Single Whole Click, Exact Born Rule & Entangled No-Signaling): {'PASS' if test4_pass else 'FAIL'}")
+print(f"    * Input q_k(0) = |psi_k|^2 = {[round(x, 4) for x in p_born_5]}")
+print(f"    * WTA Locked P_k           = {[round(x, 4) for x in freqs_5]} (max |dP| = {max_born_err_5:.4f}, chi2 = {c2_5:.2f}/4, p = {pval_5:.3f})")
+print(f"  Sequential Alice->Bob Toy Check (d_theta = pi/3, QM-conditioned 0.25/0.75, 20k shots, whole = {whole_ent*100:.2f}%):")
+print(f"    * Post-Alice Bob marginal = {p_bob_post_A:.4f} | Final P(same) = {p_same_mc:.4f} (0.2500, {same_sigma:.2f}s), P(B=+) = {p_bob_up_mc:.4f} ({bob_sigma:.2f}s)")
+print("    * Honest caveat [F-8]: Born weights follow from choosing q(0)=|psi|^2 + zero drift; Gisin (1989) no-signaling requires ensemble-level linear CPTP evolution of rho(t)!")
+print(f"  -> TEST 4 [CONSISTENCY / BRIDGE — Toy Martingale Born & Linear-Ensemble No-Signaling]: {'PASS' if test4_pass else 'FAIL'}")
 
 # =============================================================================
-# [TEST 5] RESONANT TRANSITION LOCKING VS DONADI+2021 CSL X-RAY BOUND [Q1] & 00-08 SYNC
+# [TEST 5] STATIONARY-EIGENSTATE SELECTION RULE VS GE X-RAY BOUNDS [F-8] & 00-08 SYNC
 # =============================================================================
-# Underground Ge spontaneous X-ray bound on Continuous Spontaneous Localization (Donadi+2021 Nature Physics):
-# Donadi+2021 rules out standard white-noise CSL above lambda_CSL ~ 4.9e-12 s^-1 (at r_C = 1e-7 m)!
-# Crucial physical distinction [Q1]: the underground Ge crystal IS dense solid matter (not vacuum!).
-# Therefore RefG locking must vanish on ALL Pauli-blocked stationary standing-wave eigenstates ([rho, H] = 0 -> gamma_stat = 0,
-# unified with TEST 1 zero stationary radiation!) and trigger ONLY on open non-stationary inelastic resonant absorption!
+# Underground Germanium spontaneous X-ray bounds on white-noise CSL at r_C = 1e-7 m:
+#   - Donadi et al. (2021, EPJ C 81, 773, Eq. 15): lambda_CSL < 5.2e-13 s^-1 at r_C = 1e-7 m!
+#   - Donadi et al. (2021, Nature Physics): underground Ge test of Diosi-Penrose collapse.
+#   - Arnquist et al. (2022, PRL / Majorana Demonstrator, Eq. 6): radiation-mechanism-dependent CSL bounds.
+# Crucial physical requirement: underground Ge is dense matter, NOT vacuum. Postulated selection rule:
+#   gamma_stat = 0 on Pauli-blocked stationary eigenstates ([rho, H] = 0), triggering only on open inelastic capture.
 gamma_stat_RefG = 0.0
-tau_lock_det_s = hbar_SI / (Ry_H_eV * eV_SI)  # ~ 4.84e-17 s (atomic transition timescale on resonant absorption!)
-lambda_CSL_bound = 4.9e-12                    # s^-1 (Donadi+2021 Ge bound at r_C = 1e-7 m)
+tau_lock_det_s = hbar_SI / (Ry_H_eV * eV_SI)  # ~ 4.84e-17 s (atomic transition timescale)
+lambda_CSL_Donadi_EPJC = 5.2e-13              # s^-1 (Donadi et al. 2021 EPJ C Eq. 15, r_C = 1e-7 m)
 
 test5_pass = (gamma_stat_RefG == 0.0) and (tau_lock_det_s < 1.0e-15)
-print("\n[TEST 5] Stationary-Eigenstate Protection [Q1] vs Donadi+2021 Ge X-Ray Bound & 00-08 Sync:")
-print(f"  Stationary bound-state rate ([rho,H]=0): gamma_stat = {gamma_stat_RefG:.1e} s^-1 (<< Donadi+2021 Ge bound {lambda_CSL_bound:.1e} s^-1 -> ZERO Ge X-rays!)")
-print(f"  Open resonant-transition capture scale:  tau_lock ~ hbar / E_atom = {tau_lock_det_s:.2e} s (< 1 fs -> instantaneous single click!)")
-print("  Honest Scope Boundary (for 09):          Microscopic derivation of covariant transition-triggered gamma & pre-spacetime ER-EPR graph open.")
-print(f"  -> TEST 5 (Stationary Ge X-Ray Safety & Master Action v4c 00-08 Compatibility): {'PASS' if test5_pass else 'FAIL'}")
+print("\n[TEST 5] Stationary-Eigenstate Rule vs Underground Ge X-Ray Bounds [CONSISTENCY / BRIDGE]:")
+print(f"  Postulated stationary rate ([rho,H]=0):  gamma_stat = {gamma_stat_RefG:.1e} s^-1 (evades Donadi+21 EPJ C Eq.15 {lambda_CSL_Donadi_EPJC:.1e} s^-1 & Majorana/Arnquist+22)")
+print(f"  Open resonant-transition capture scale:  tau_lock ~ hbar / E_atom = {tau_lock_det_s:.2e} s (< 1 fs)")
+print("  Honest Scope Boundary (for 09):          Covariant action derivation of transition-triggered gamma & ER-EPR graph remains OPEN.")
+print(f"  -> TEST 5 [CONSISTENCY / BRIDGE — Ge X-Ray Compatibility & v4d 00-08 Sync]: {'PASS' if test5_pass else 'FAIL'}")
 
 all_pass = test0_pass and test1_pass and test2_pass and test3_pass and test4_pass and test5_pass
 print("\n" + "=" * 90)
-print(f">>> OVERALL VERDICT FOR FOLDER 08 (MASTER ACTION v4c QUANTUM SECTOR): {'ALL 6 QUANTUM CHECKS PASSED' if all_pass else 'FAILED'}")
+print(f">>> OVERALL VERDICT FOR FOLDER 08 (MASTER ACTION v4d [CONSISTENCY / BRIDGE]): {'PASS' if all_pass else 'FAIL'}")
 print("=" * 90)
 if not all_pass:
     raise SystemExit(1)

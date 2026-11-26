@@ -1,39 +1,44 @@
-# 01. მზის სისტემა, სუსტი ველი, ზუსტი PPN და კასინის $Q_2$ გამოყვანა (`Master Action v4c`)
+# 01. მზის სისტემა, სუსტი ველი, ზუსტი PPN და კასინის $Q_2$ (`Master Action v4d`)
 
-**სექტორი:** `work/01_solar_system_and_weak_field` (LOD 300 — ფაზა 2A, სინქრონიზებულია `Master Action v4c`-ზე)  
-**ბაზისი:** [00_master_action_and_geometry/derivation.md](file:///c:/Users/george/Desktop/fizikis%20statiebi/RefG/RefG%20new/work/00_master_action_and_geometry/derivation.md) (`Master Action v4c`)  
+**სექტორი:** `work/01_solar_system_and_weak_field` (LOD 300 — უგადამრთველო **`Master Action v4d`**, თავსებადობის აუდიტი)  
+**ბაზისი:** [00_master_action_and_geometry/derivation.md](file:///c:/Users/george/Desktop/fizikis%20statiebi/RefG/RefG%20new/work/00_master_action_and_geometry/derivation.md) (`Master Action v4d`)  
 **ვერიფიკაციის სკრიპტი:** [verify_solar_system_ppn.py](file:///c:/Users/george/Desktop/fizikis%20statiebi/RefG/RefG%20new/work/01_solar_system_and_weak_field/verify_solar_system_ppn.py)
 
 ---
 
-## 1. რეჟიმი 1-ის ეკრანირება (`Master Action v4c`) და ზუსტი არაწრფივი PPN
+## 1. უგადამრთველო ეკრანირება (`Master Action v4d`) და GR საკონტროლო PPN
 
-მზის სისტემის მასშტაბებზე ($r \le 30.1\,\text{ა.ე.} \ll R_{\text{tr}}^\odot = 312.6\,\text{ა.ე.} \ll L_H = 30.0\,\text{პს}$):
-* $1 - \chi(w) = e^{-w^4} \equiv 0 \implies$ `v4c`-ის გაფართოების წევრი $(1-\chi(w))\xi_\Theta \Theta^2 \phi^2 \equiv 0$ ზუსტად ($\Delta c_2(\text{Reg 1}) = 0$, ნულოვანი გამტარი სფერო!); $\bar{Q} = 0 \implies \Delta c_4^{(DQ)} = 0$, $\rho_{\phi,\odot} = 0$.
-* $c_1 = K_B^{(1)} = 2.0\times 10^{-7}$, $c_2 = 2.0040\times 10^{-7}$, $c_3 = -K_B^{(1)}$ ($c_{13} = 0$), $c_4(\text{Sat}) = 4.80\times 10^{-12}$, $c_{14} = 2.00005\times 10^{-7}$.
-* **DOP853 არაწრფივი ODE:** $\gamma_{\text{num}} = 0.999999999987$ ($|\gamma-1| = 1.28\times 10^{-11}$), $\beta_{\text{num}} = 0.999999973679$ ($|\beta-1| = 2.63\times 10^{-8}$), $\alpha_1 = -8.0002\times 10^{-7}$, $\alpha_2^{\text{exact}} = -1.9237\times 10^{-10}$ ($10.4\times$ დაბალი $2\times 10^{-9}$-ზე!).
-
----
-
-## 2. კასინის $Q_2$ (ზუსტი $|\phi_{\text{MW}}| = 1.70\times 10^{-6}\,c^2$ [W2]) და სატურნის პერიჰელიუმი
-
-1. **UV კოჰერენტულობა ($L_H = 30\,\text{პს}$):** $\dot{\varpi}_{\text{Sat}} = \mathbf{0.0052\,\text{mas/cy} \ll 0.4\,\text{mas/cy}}$ ($77\times$ მარაგი), $Q_2^{(\text{pol})} = 7.23\times 10^{-41}\,\text{წმ}^{-2}$.
-2. **`v4c` კვარტიკული IR + კოსმოსური $\Theta_0$ ზღვარი:** ზუსტი ირმის ნახტომის პოტენციალით $|\phi_{\text{MW}}| = 1.70\times 10^{-6}\,c^2$ (`W2` გასწორებულია!), $Q_2^{(\text{IR}+\Theta)} = \frac{|\phi_{\text{MW}}|^3}{3\Lambda_{\text{IR}}^2} + \frac{k_{\Theta,0}^2 |\phi_{\text{MW}}|}{3} \le \mathbf{1.44\times 10^{-34}\,\text{წმ}^{-2}}$ (**$1.5\times 10^7\times$ დაბალი კასინიზე!**).
-3. **ჯამური კასინის $Q_2$:** $Q_2^{(K_B)} \approx 1.2\times 10^{-30} \implies$ **$|Q_2|_{\text{tot}} = 1.20\times 10^{-30}\,\text{წმ}^{-2}$ ($1{,}833\times$ მარაგი!)**.
-4. **ტალღური კონდენსატი $\chi$:** $\rho_{\chi,\odot} \le 2.23\times 10^{-27}\,\text{კგ/მ}^3$ ($5\times 10^9\times$ დაბალი Pitjeva-ზე!), NANOGrav PTA `dt = 6.87e-3 ns << 100 ns`.
+`Master Action v4d`-ში ვეილის გადამრთველი გაუქმებულია: მთელ სამყაროში ერთი მუდმივი $K_B = 1.0\times 10^{-9}$, $c_2 = 1.0020\times 10^{-9}$, $K_2 = 5.0\times 10^3$ და $c_t = 2.0$ მოქმედებს. მზის სისტემაში ($r \ll L_H = 30.0\,\text{პს}$) $\phi$ ეკრანირდება ბიჰარმონიული $(k L_H)^2$ წევრით (`00/derivation.md §2.3`-დან გამოყვანილი ფორმულებით):
+* $c_1 = K_B = 1.0\times 10^{-9}$, $c_3 = -K_B$ ($c_{13} \equiv 0$), $c_4(\text{Sat}) = \frac{2-K_B}{1+s_{\text{eff}}} = 4.80\times 10^{-12}$, $c_{14} = 1.0048\times 10^{-9}$;
+* **არაწრფივი DOP853 ODE + ანალიზური იგივეობა და GR საკონტროლო ბაზა (`c₁₄ = 0`, F-3):**
+  * მოცემული სტატიკური სფერული სისტემის ასიმპტოტური გაშლა ($U = M/r$: $y = U + 2U^2 + \mathcal{O}(U^3)$, $A = -U - U^2 + \mathcal{O}(U^3)$, $\rho = r[1 - U + \mathcal{O}(U^2)]$) ანალიზურად იძლევა ზუსტ **$\gamma = \beta = 1$**-ს ყოველი $c_{14}$-ისთვის;
+  * GR ბაზა (`c₁₄ = 0`): $|\gamma_{\text{GR}}-1| = 1.25\times 10^{-11}$, $|\beta_{\text{GR}}-1| = 2.74\times 10^{-8}$; RefG (`c₁₄ = 1.005×10⁻⁹`): $|\gamma-1| = 1.22\times 10^{-11}$, $|\beta-1| = 2.55\times 10^{-8}$ — სხვაობა $|\Delta\gamma| = 3.03\times 10^{-13}$, $|\Delta\beta| = 1.95\times 10^{-9}$ წარმოადგენს პოლინომური მორგების რიცხვით ნაშთს (და არა ფიზიკურ გადახრას $\beta = 1$-დან);
+* **პრივილეგირებული სისტემის პარამეტრები (როგორც სტატიკურ, ისე Hubble+MW ფონზე):**
+  * $\alpha_1 = -4 c_{14} = -4.019\times 10^{-9} \ll 4\times 10^{-5}$;
+  * $\alpha_2(\text{static } c_2) = +6.198\times 10^{-12}$ (`323×` მარაგი $2\times 10^{-9}$-თან);
+  * $\alpha_2(\text{Hubble+MW } \Delta c_2 = (2-K_B)\xi_\Theta\hat{\phi}_{\text{MW}}^2) = -4.975\times 10^{-10}$ (`4.0×` მარაგი $2\times 10^{-9}$-თან — **გადამრთველის გარეშე!**).
 
 ---
 
-## 3. `verify_solar_system_ppn.py`-ის შეჯამებული ცხრილი (`Master Action v4c`)
+## 2. კასინის $Q_2$ ($Q_2^{(K_B)} \equiv 0$ ზუსტად!) და სატურნის პერიჰელიუმი
 
-| ტესტი | `Master Action v4c` შედეგი | დაკვირვებითი ზღვარი | სტატუსი |
+რადგან $K_B$ მუდმივია, გადამრთველის კვადრუპოლი **$Q_2^{(K_B)} \equiv 0$ იგივეობრივად** (აღარ არსებობს ხელით ჩაწერილი `1.2e-30`!). ყველა კომპონენტი გამოითვლება უშუალოდ მოქმედებიდან:
+1. ბიჰარმონიული+AQUAL $Q_2^{(\text{pol})} = 7.26\times 10^{-41}\,\text{წმ}^{-2}$;
+2. კვარტიკული IR + კოსმოსური $\Theta_0$ ზედა ზღვარი ($|\phi_{\text{MW}}| = 1.70\times 10^{-6}\,c^2$): $Q_2^{(\text{IR}+\Theta)} = 1.44\times 10^{-34}\,\text{წმ}^{-2}$;
+3. **სრული $|Q_2|_{\text{tot}} = 1.44\times 10^{-34}\,\text{წმ}^{-2}$** (**$1.53\times 10^7\times$ დაბალი კასინის $2.2\times 10^{-27}$ ზღვარზე!**);
+4. სატურნის პერიჰელიუმის დრიფტი (`L_H = 30 pc`): **$0.0052\,\text{mas/cy} \ll 0.4\,\text{mas/cy}$**;
+5. 7-ვე პლანეტაზე მუდმივი ბიჰარმონიული ანომალია $\delta g_{L_H} = \frac{GM_\odot}{2 s_{\text{ext}} L_{\text{eff}}^2} = 7.74\times 10^{-17}\,\text{მ/წმ}^2$ (იხ. `verify_solar_system_ppn.py`).
+
+---
+
+## 3. შეჯამებული ცხრილი (`Master Action v4d` — `CONSISTENCY` სექტორი)
+
+| შემოწმება | `Master Action v4d` შედეგი | დაკვირვებითი ზღვარი | კატეგორია |
 | :--- | :--- | :--- | :---: |
-| $\gamma_{\text{PPN}}$ / $\beta_{\text{PPN}}$ (არაწრფივი ODE) | $|\gamma-1|=1.28\times 10^{-11}$ / $|\beta-1|=2.63\times 10^{-8}$ | $< 2.3\times 10^{-5}$ / $< 8.0\times 10^{-5}$ | **PASS** |
-| $\alpha_1$ / $\alpha_2^{\text{exact}}$ | $-8.00\times 10^{-7}$ / $-1.9237\times 10^{-10}$ | $< 4\times 10^{-5}$ / $< 2\times 10^{-9}$ | **PASS** |
-| **კასინის $Q_2$ ($L_H$ + $\Lambda_{\text{IR}}$ + $\Theta_0$ + $K_B$)** | **$1.20\times 10^{-30}\,\text{წმ}^{-2}$** ($Q_2^{\text{IR}+\Theta} \le 1.44\times 10^{-34}$) | $< 2.2\times 10^{-27}\,\text{წმ}^{-2}$ | **PASS** |
-| **სატურნის პერიჰელიუმი ($L_H$)** | **$0.0052\,\text{mas/cy}$** ($\delta g = 7.74\times 10^{-17}\,\text{მ/წმ}^2$) | $< 0.4\,\text{mas/cy}$ | **PASS** |
-| 7-DOF სპექტრი [G1] / BBN | $c_T = c_{\text{EA},1} = c_\chi^{\text{UV}} = c$, $c_{s,+} = 1.0010\,c$ / BBN $0.60\%$ | ნულოვანი ჩერენკოვი / $< 1\%$ | **PASS** |
-| სინათლის გადახრა / მერკური / GPS | $1.7512''$ / $42.98''/\text{ს.}$ / $+45.72\,\mu\text{წმ/დღე}$ | $1.7512''$ / $42.98\pm 0.04$ / $+45.85$ | **PASS** |
-| $\rho_{\phi,\odot}$ / $\rho_{\chi,\odot}$ / PTA $2\omega$ | `0` / $2.23\times 10^{-27}\,\text{კგ/მ}^3$ / `6.87e-3 ns` | Pitjeva $< 1.1\times 10^{-17}$ / $< 100\,\text{ns}$ | **PASS** |
-| **ყველა 7 პლანეტა** | $7.73\times 10^{-17} \to 7.99\times 10^{-17}\,\text{მ/წმ}^2$ | $< 10^{-11}\text{–}2\times 10^{-10}\,\text{მ/წმ}^2$ | **PASS (7/7)** |
-| რეგრესია: SPARC RAR (6 დეკადა) | RMS = $0.0373\,\text{dex}$ | $< 0.04\,\text{dex}$ | **PASS** |
+| $\gamma, \beta$ (ანალიზური + ODE კონტროლი) | ზუსტი $\gamma=\beta=1$ (ODE ფიტის ნაშთი `3.0e-13 / 1.95e-9`) | $< 2.3\times 10^{-5} / 8.0\times 10^{-5}$ | **`CONSISTENCY: PASS`** |
+| $\alpha_1$ / $\alpha_2$ (stat & MW) | $-4.02\times 10^{-9}$ / $+6.2\times 10^{-12}$ ($-4.98\times 10^{-10}$ MW) | $< 4\times 10^{-5}$ / $< 2\times 10^{-9}$ | **`CONSISTENCY: PASS`** |
+| **კასინის $Q_2$ (რადიალური შეფასება, $Q_2^{(K_B)} \equiv 0$)** | **$1.44\times 10^{-34}\,\text{წმ}^{-2}$** (3D $Q_{ij}$ ღიაა `G-9`-ში) | $< 2.2\times 10^{-27}\,\text{წმ}^{-2}$ | **`CONSISTENCY: PASS`** |
+| სატურნის პერიჰელიუმი & 7 პლანეტა | $0.0052\,\text{mas/cy}$ / $7.74\times 10^{-17}\,\text{მ/წმ}^2$ | $< 0.4\,\text{mas/cy}$ / $< 10^{-11}$ | **`CONSISTENCY: PASS`** |
+| სპექტრი სატურნზე & BBN | $c_{s,-} = 1.0000\,c$, $c_{s,+} = 93.1\,c$, BBN $|\delta G/G| = 2.0\times 10^{-9}$ | ჩერენკოვის გარეშე / $< 1\%$ | **`CONSISTENCY: PASS`** |
+| სინათლის გადახრა / მერკური / GPS | $1.7512''$ (GR ბაზისი) / $42.98''/\text{ს.}$ / $+45.72\,\mu\text{წმ/დღე}$ | VLBI / $42.98\pm 0.04$ / $+45.85$ | **`CONSISTENCY: PASS`** |
+| ადგილობრივი $\chi$ და PTA | ფონური იატაკი `6.87e-3 ns`; **ბმული MW ჰალო `151.9–971.9 ns` (`0.0276–0.1766 GeV/cm^3 < EPTA ~0.3`; იხ. `00` F-1)** | EPTA 2023 / NANOGrav | **`OPEN (იხ. 00 F-1)`** |
