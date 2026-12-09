@@ -1,20 +1,15 @@
 """
-RefG — LOD 300: 08_quantum_foundations_and_entanglement
-Master Action v4d (Zero-Switch Macro 00-07) + Quantum Foundations [CONSISTENCY / BRIDGE] Audit
+RefG — LOD 300: 08_quantum_foundations_and_entanglement (RefG v5 — Pure Single-Substrate Core)
+Standard QM + Toy Stochastic Collapse [CONSISTENCY / BRIDGE] Audit
 
 Honest Scope Classification [F-8 / F-9]:
-  - Status of Folder 08: [CONSISTENCY / BRIDGE] (standard QM + toy stochastic collapse bridge, NOT derived from v4d macro action!).
-  - Verifies that standard quantum mechanics (Hydrogen standing waves, 2D double-slit, Bell/CHSH, GHZ,
-    no-signaling, delayed-choice eraser) and a toy zero-drift winner-take-all martingale model coexist cleanly
-    with Master Action v4d (13 locked constants) without modifying any macro sector.
-  - Fixes applied in v4d (F-8):
-      1. Synced to exact 13 locked Master Action v4d Zero-Switch constants (K_B = 1.0e-9, c_t = 2.0).
-      2. Explicitly labels TEST 4 martingale Born locking (q_k(0) = |psi_k|^2 + zero-drift postulate) and
-         sequential 0.25/0.75 Alice->Bob sampling as a toy [CONSISTENCY / BRIDGE] check, noting Gisin (1989)
-         ensemble-linearity condition (nonlinearity that breaks linear CPTP evolution of rho(t) violates no-signaling).
-      3. Accurate Ge underground X-ray citations: Donadi et al. (2021, EPJ C 81, 773 Eq. 15: lambda_CSL < 5.2e-13 s^-1
-         at r_C = 1e-7 m), Donadi et al. (2021, Nature Physics: Diosi-Penrose Ge test), and Arnquist et al.
-         (2022, PRL / Majorana Demonstrator Eq. 6: mechanism-dependent spontaneous X-ray bounds).
+  - Status of Folder 08: [CONSISTENCY / BRIDGE] (standard QM + toy stochastic collapse bridge,
+    NOT yet derived from a unified 3+1D covariant single-substrate action — see G-0 / G-8!).
+  - Verifies that standard quantum mechanics (Hydrogen standing waves, 2D double-slit, Bell/CHSH,
+    GHZ, no-signaling, delayed-choice eraser) and a toy zero-drift winner-take-all martingale
+    coexist cleanly with RefG v5 (chi = 0, Lambda = 0) and the three-observer operational-measurability axiom.
+  - Underground Ge X-ray citations: Donadi et al. (2021, EPJ C 81, 773 Eq. 15: lambda_CSL < 5.2e-13 s^-1
+    at r_C = 1e-7 m), Donadi et al. (2021, Nature Physics), and Arnquist et al. (2022, PRL).
 """
 
 import numpy as np
@@ -36,27 +31,19 @@ a_Bohr_m = hbar_SI / (mu_H_SI * c_SI * alpha_em)  # Reduced-mass Bohr radius 5.2
 Ry_H_eV = 0.5 * mu_H_SI * (alpha_em * c_SI)**2 / eV_SI  # 13.598287 eV (with reduced mass!)
 
 # =============================================================================
-# Master Action v4d (Zero-Switch) Locked Parameters (Single Source of Truth 00-08)
+# RefG Unified Core v5 Locked Constants (Single Source of Truth 00-08, 10-11)
 # =============================================================================
-L_H_pc = 30.0
-c_t = 2.0
-Lam_IR_Phi = 1.0e-5
-Lam_IR_L_kpc = 120.0
-xi_Theta = 1.5e6
-eps_c2 = 0.002
-K_B = 1.0e-9
-K_2 = 5.0e3
-sigma_2 = 0.55
-lam_gal = 250.0
-a0 = 1.2e-10
-L_Psi_pc = 3.0
-Omega_chi0 = 0.261
+OMEGA_CHI_0 = 0.0
+OMEGA_LAMBDA_0 = 0.0
+A0_SI = 1.2e-10
+L_VORT_PC = 30.0
+H0_REF_KMS_MPC = 67.4
 
 print("=" * 90)
-print("08_quantum_foundations_and_entanglement — MASTER ACTION v4d [CONSISTENCY / BRIDGE] AUDIT")
+print("08_quantum_foundations_and_entanglement — RefG v5 [CONSISTENCY / BRIDGE] AUDIT")
 print("=" * 90)
-print(f"Locked 00-08 Macro Action v4d: K_B={K_B:.1e}, K_2={K_2:.1e}, c_t={c_t:.1f}, L_H={L_H_pc:.0f} pc, L_Psi={L_Psi_pc:.0f} pc (ZERO switch)")
-print("Scope Tag:     [CONSISTENCY / BRIDGE] — Standard QM + toy stochastic bridge, NOT derived from v4d macro action")
+print(f"Locked RefG v5 Core: OMEGA_CHI_0={OMEGA_CHI_0:.1f}, OMEGA_LAMBDA_0={OMEGA_LAMBDA_0:.1f}, A0={A0_SI:.1e}, L_VORT={L_VORT_PC:.1f} pc")
+print("Scope Tag:           [CONSISTENCY / BRIDGE] — Standard QM + toy stochastic bridge (chi=0, Lambda=0)")
 
 # =============================================================================
 # [TEST 0] HONEST NAIVE-MODEL DIAGNOSIS (LHV CHSH CEILING & NON-QUADRATIC p != 2)
@@ -492,11 +479,11 @@ print("\n[TEST 5] Stationary-Eigenstate Rule vs Underground Ge X-Ray Bounds [CON
 print(f"  Postulated stationary rate ([rho,H]=0):  gamma_stat = {gamma_stat_RefG:.1e} s^-1 (evades Donadi+21 EPJ C Eq.15 {lambda_CSL_Donadi_EPJC:.1e} s^-1 & Majorana/Arnquist+22)")
 print(f"  Open resonant-transition capture scale:  tau_lock ~ hbar / E_atom = {tau_lock_det_s:.2e} s (< 1 fs)")
 print("  Honest Scope Boundary (for 09):          Covariant action derivation of transition-triggered gamma & ER-EPR graph remains OPEN.")
-print(f"  -> TEST 5 [CONSISTENCY / BRIDGE — Ge X-Ray Compatibility & v4d 00-08 Sync]: {'PASS' if test5_pass else 'FAIL'}")
+print(f"  -> TEST 5 [CONSISTENCY / BRIDGE — Ge X-Ray Compatibility & RefG v5 Sync]: {'PASS' if test5_pass else 'FAIL'}")
 
 all_pass = test0_pass and test1_pass and test2_pass and test3_pass and test4_pass and test5_pass
 print("\n" + "=" * 90)
-print(f">>> OVERALL VERDICT FOR FOLDER 08 (MASTER ACTION v4d [CONSISTENCY / BRIDGE]): {'PASS' if all_pass else 'FAIL'}")
+print(f">>> OVERALL VERDICT FOR FOLDER 08 (RefG v5 [CONSISTENCY / BRIDGE]): {'PASS' if all_pass else 'FAIL'}")
 print("=" * 90)
 if not all_pass:
     raise SystemExit(1)

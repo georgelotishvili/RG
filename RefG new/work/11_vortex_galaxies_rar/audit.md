@@ -1,17 +1,17 @@
-# 11. გალაქტიკური ბერნულის მორევები და `164 SPARC` (`11_vortex_galaxies_rar`) — პატიოსანი აუდიტი
+# 11. გალაქტიკური ბერნულის მორევები და `164 SPARC` (`11_vortex_galaxies_rar`) — პატიოსანი აუდიტი (`RefG v5`)
 
-**მოდული:** [derivation.md](file:///c:/Users/george/Desktop/fizikis%20statiebi/RefG/RefG%20new/work/11_vortex_galaxies_rar/derivation.md)  
-**კოდი:** [verify_vortex_galaxies.py](file:///c:/Users/george/Desktop/fizikis%20statiebi/RefG/RefG%20new/work/11_vortex_galaxies_rar/verify_vortex_galaxies.py) (`EXIT CODE 0`, `5/5` ტესტი)
+**მოდული:** [derivation.md](derivation.md)  
+**კოდი:** [verify_vortex_galaxies.py](verify_vortex_galaxies.py) (`EXIT CODE 0`, `5/5` ტესტი, `RefG v5` AST სინქრონიზებული)
 
 ---
 
-## 1. სტატუსების მატრიცა (`v4d` vs. სუფთა ერთიანი მედიუმი $\chi = 0$)
+## 1. სტატუსების მატრიცა (`v4d` vs სტატიკური ეტალონი vs `RefG v5` მორევი $\chi = 0$)
 
-| ტესტი | ძველი `04` (`Master Action v4d`) | ახალი `11` (`RefG` მორევი, $\chi = 0$) | სტატუსი |
+| ტესტი | ძველი `04` (`Master Action v4d`) | ახალი `11` (`RefG v5` მორევი, $\chi = 0$) | სტატუსი |
 | :--- | :--- | :--- | :---: |
-| **`164 SPARC` RAR (`2,803` წერტ.)** | `0.1540 dex` (`bias -0.0561`), **პირობითი `F-1`-ზე** | **`0.1441 dex`** (`bias -0.0082`), **`F-1` გაუქმებულია!** | **`[RefG DATA PASS]`** |
+| **`164 SPARC` RAR (`2,803` წერტ.)** | `0.1540 dex` (`bias -0.0561`), **პირობითი `F-1`-ზე** (სტატიკური ეტალონი: `0.1504 dex` `163`-ზე) | **`0.1441 dex`** (`bias -0.0082`), **`F-1` გაუქმებულია!** | **`[RefG DATA PASS]`** |
 | **`124` ბრტყელი გალაქტიკის ნაშთი** | `0.0757 dex` | **`0.0681 dex`** (`BTFR = 3.85`) | **`[RefG DATA PASS]`** |
-| **`NGC 4550` საპირისპირო დისკები** | `c13 = 0` (`134 km/s`) | სიმეტრიული ბერნული **`134.8 km/s`** (`+8%` ჩათრევით `142.6 / 127.4`) | **`[CONSISTENCY]`** |
+| **`NGC 4550` საპირისპირო დისკები** | `c13 = 0` (`124.3 km/s`) | სიმეტრიული ბერნული **`134.8 km/s`** (`+8%` ჩათრევით `142.6 / 127.4`) | **`[CONSISTENCY]`** |
 | **მზის სისტემა (`1 AU`) & `Gaia DR3`** | `Q2 = 1.4e-34`, `Gaia 1.00000` | `1 AU`: **`0.00e+00`** ($10^{-3053}$); `Gaia 1–30 kAU`: **`1.000000–1.000002`** | **`[CONSISTENCY]`** |
 | **98% გაზის გამოდევნის ღია-სივრცის PDE** | არ იყო (`v4d`-ში ჯუჯა კვდება) | $\Omega=0$: იშლება (`1.8%`); $\Omega=0.72$: **გადარჩება `85.6%`** (`wall = 6.8e-5`, `dE = 6.6e-6`, `dQ = 7.9e-16`) | **`[PDE VERIFIED]`** |
 | **`Sculptor / Sextans / Draco / Leo T`** | **`3.8σ / 4.9σ / 6.0σ / 2.4σ` `[CRITICAL]`** | **`0.62σ / 0.23σ / 0.98σ / 0.48σ`** (ერთი უნივერს. $M_{\text{SN}}=3\times 10^7 M_\odot$) | **`[RESOLVED (<1σ)]`** |

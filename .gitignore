@@ -1,6 +1,9 @@
-# Local assistant rules and internal constitution
+# Local assistant rules, manuscripts, and private archives
 .agents/
 CODES.md
+სტატიები/
+RefG new/intuitive/archive_old_versions/
+RefG new/ინტუიციური_ვერსიების_გადატანის_რეცენზია_2026-11-24.txt
 
 # Python caches and environments
 __pycache__/

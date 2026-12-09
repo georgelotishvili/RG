@@ -1,9 +1,9 @@
-# 08. კვანტური საფუძვლები, გადახლართულობა და ბორნის წესი (`08_quantum_foundations_and_entanglement`) — მათემატიკური გამოყვანა (`Master Action v4d`)
+# 08. კვანტური საფუძვლები, გადახლართულობა და ბორნის წესი (`08_quantum_foundations_and_entanglement`) — მათემატიკური გამოყვანა (`RefG v5`)
 
-**ვერსია:** `Master Action v4d` (Zero-Switch, `13/13` AST მუდმივა სინქრონიზებულია `00`–`08`-ზე!)  
-**სტატუსის კლასიფიკაცია (`F-8` / `F-9`):** **`[CONSISTENCY / BRIDGE]`** — სტანდარტული კვანტური მექანიკისა და სათამაშო სტოქასტიკური მარტინგალის თავსებადობის ხიდი (**არ არის გამოყვანილი** `v4d` მაკრო-მოქმედებიდან!).  
-**ვერიფიკაციის სკრიპტი:** [verify_quantum_foundations.py](file:///c:/Users/george/Desktop/fizikis%20statiebi/RefG/RefG%20new/work/08_quantum_foundations_and_entanglement/verify_quantum_foundations.py)  
-**ინტუიციური ბაზა:** [RefG_Core_Intuition_GE.md](file:///c:/Users/george/Desktop/fizikis%20statiebi/RefG/RefG%20new/intuitive/RefG_Core_Intuition_GE.md) (§4.5)
+**ვერსია:** `RefG v5` (სუფთა ერთსუბსტრატიანი ბირთვი: $\chi = 0, \Lambda = 0$, სინქრონიზებულია `00`–`08`, `10`–`11` AST მუდმივებზე!)  
+**სტატუსის კლასიფიკაცია (`F-8` / `F-9`):** **`[CONSISTENCY / BRIDGE]`** — სტანდარტული კვანტური მექანიკისა და სათამაშო სტოქასტიკური მარტინგალის თავსებადობის ხიდი (თავსებადია სამდამკვირვებლიანი ოპერაციული გეომეტრიის ოპერაციული გაზომვადობის აქსიომასთან; ჯერ არ არის გამოყვანილი ერთიანი 3+1D მოქმედებიდან — იხ. `G-0` / `G-8`!).  
+**ვერიფიკაციის სკრიპტი:** [verify_quantum_foundations.py](verify_quantum_foundations.py)  
+**ინტუიციური ბაზა:** [RefG_Core_Intuition_GE.md](../../intuitive/RefG_Core_Intuition_GE.md) (§4.5)
 
 ---
 

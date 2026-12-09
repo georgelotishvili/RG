@@ -1,10 +1,10 @@
-# 11. გალაქტიკური ბერნულის მორევები, 164 რეალური `SPARC` გალაქტიკა და ჯუჯების მრავალფეროვნება (`11_vortex_galaxies_rar`)
+# 11. გალაქტიკური ბერნულის მორევები, 164 რეალური `SPARC` გალაქტიკა და ჯუჯების მრავალფეროვნება (`RefG v5`)
 
-**ვერსია:** `RefG` — სუფთა ერთიანი ფუძე-მედიუმის გალაქტიკური სექტორი (**ნულოვანი ბნელი მატერიის ნაწილაკი $\chi = 0$**, მოხსნილია ძველი `v4d`-ის `F-1` კრიტიკული პირობითობა და `6.0σ` ჯუჯების კრიზისი!)  
-**ინტუიციური საფუძველი:** [RefG_Core_Intuition_GE.md](file:///c:/Users/george/Desktop/fizikis%20statiebi/RefG/RefG%20new/intuitive/RefG_Core_Intuition_GE.md) (`§4.2`)  
-**კავშირი მოდულ `10`-თან:** იყენებს [10_inertia_and_space_memory](file:///c:/Users/george/Desktop/fizikis%20statiebi/RefG/RefG%20new/work/10_inertia_and_space_memory/derivation.md)-ის ზუსტ ჩაკეტილ ჰიპერბოლურ ლაგრანჟიანს $\mathcal{L}_{\text{coll}}(\Psi)$ და საერთო კოსმოსურ ზღურბლს $a_0 = 1.2\times 10^{-10}\,\text{მ/წმ}^2$  
-**ვერიფიკაციის სკრიპტი:** [verify_vortex_galaxies.py](file:///c:/Users/george/Desktop/fizikis%20statiebi/RefG/RefG%20new/work/11_vortex_galaxies_rar/verify_vortex_galaxies.py) (`EXIT CODE 0`, `5/5` ტესტი)  
-**აუდიტი:** [audit.md](file:///c:/Users/george/Desktop/fizikis%20statiebi/RefG/RefG%20new/work/11_vortex_galaxies_rar/audit.md)
+**ვერსია:** `RefG v5` — სუფთა ერთიანი ფუძე-მედიუმის მთავარი გალაქტიკური სექტორი (**ნულოვანი ბნელი მატერიის ნაწილაკი $\chi = 0$, ნულოვანი $\Lambda = 0$**, მოხსნილია ძველი `v4d`-ის `F-1` კრიტიკული პირობითობა და `6.0σ` ჯუჯების კრიზისი!)  
+**ინტუიციური საფუძველი:** [RefG_Core_Intuition_GE.md](../../intuitive/RefG_Core_Intuition_GE.md) (`§4.2`)  
+**კავშირი მოდულ `10`-თან:** იყენებს [10_inertia_and_space_memory](../10_inertia_and_space_memory/derivation.md)-ის ზუსტ ჩაკეტილ ჰიპერბოლურ ლაგრანჟიანს $\mathcal{L}_{\text{coll}}(\Psi)$ და საერთო კოსმოსურ ზღურბლს $a_0 = 1.2\times 10^{-10}\,\text{მ/წმ}^2$  
+**ვერიფიკაციის სკრიპტი:** [verify_vortex_galaxies.py](verify_vortex_galaxies.py) (`EXIT CODE 0`, `5/5` ტესტი)  
+**აუდიტი:** [audit.md](audit.md)
 
 ---
 
@@ -28,7 +28,7 @@ $$g_{\text{vortex, eq}}(r) = \mathcal{C}(r)\,g_N(r)\,\frac{1}{\exp\!\big(\sqrt{g
 * **124 ბრტყელი გალაქტიკის გარე სიჩქარის ნაშთი:** **`RMS = 0.0681 dex`** (`v4d`-ში იყო `0.0757 dex`); `BTFR` დახრილობა `3.85` (დაკვ. `3.48`, ასიმპტ. `4.00`).
 * **საჩვენებელი მრუდები:** `DDO154` (`RMS = 4.4 კმ/წმ`, მედ. `7.6%`), `NGC2403` (`6.4 კმ/წმ`, `5.2%`), `NGC3198` (`10.9 კმ/წმ`, `3.1%` 44 კპს-მდე), `NGC2841` (`55.5 კმ/წმ` ფიქსირებულ `Yd=0.5`-ზე — ცნობილი მასიური ადრეული Sa დისკი, სადაც მაღალი `M/L ~ 0.8–1.0` იძლევა ზუსტ თანხვედრას).
 
-![164 SPARC გალაქტიკის RAR და 4 საჩვენებელი ბრუნვის მრუდი](file:///c:/Users/george/Desktop/fizikis%20statiebi/RefG/RefG%20new/work/11_vortex_galaxies_rar/figures/fig1_sparc_164_rar_and_curves.png)
+![164 SPARC გალაქტიკის RAR და 4 საჩვენებელი ბრუნვის მრუდი](figures/fig1_sparc_164_rar_and_curves.png)
 
 ---
 
@@ -39,7 +39,7 @@ $$g_{\text{vortex, eq}}(r) = \mathcal{C}(r)\,g_N(r)\,\frac{1}{\exp\!\big(\sqrt{g
 * **`Gaia DR3` ფართო ორმაგები (`1–30 kAU`):** $v/v_N = \mathbf{1.0000000\text{–}1.0000021}$ (მაშინ როცა კოჰერენტულობის გარეშე ნაივური `MOND` აცდენილია `1.163`-ზე).
 * **რენცოს წესი (`+HI` გაზის რგოლი `9 კპს`-ზე):** ბარიონული ამობურცვა `dV_bar = +4.19 კმ/წმ` დეტერმინისტულად აისახება ბერნულის ძაბრში `dV_tot = +4.03 კმ/წმ`.
 
-![NGC 4550, Gaia DR3 და რენცოს წესი](file:///c:/Users/george/Desktop/fizikis%20statiebi/RefG/RefG%20new/work/11_vortex_galaxies_rar/figures/fig2_ngc4550_gaia_renzo.png)
+![NGC 4550, Gaia DR3 და რენცოს წესი](figures/fig2_ngc4550_gaia_renzo.png)
 
 ---
 
@@ -70,7 +70,7 @@ $$g_{\text{vortex, eq}}(r) = \mathcal{C}(r)\,g_N(r)\,\frac{1}{\exp\!\big(\sqrt{g
 | **`NGC 2419`** | უმორევო (მშვიდი ჰალო) | `0` | `5.34` (`2.5σ`) | **`4.98`** | `4.1 ± 0.5` | **`1.76σ` `[CONSISTENCY]`** |
 | **`NGC 1052-DF2`** | უმორევო (გამოტყორცნილი) | `0` | `15.20` (`2.5σ`) | **`7.08`** | `8.5 ± 2.7` | **`0.53σ` `[RESOLVED]`** |
 
-![98% გაზის გამოდევნის PDE და 8 ჯუჯა სისტემის შედარება](file:///c:/Users/george/Desktop/fizikis%20statiebi/RefG/RefG%20new/work/11_vortex_galaxies_rar/figures/fig3_relic_vortex_blowout_and_dwarfs.png)
+![98% გაზის გამოდევნის PDE და 8 ჯუჯა სისტემის შედარება](figures/fig3_relic_vortex_blowout_and_dwarfs.png)
 
 ### 3.3. ფალსიფიცირებადი პროგნოზები (`TEST 5`)
 1. **ზეახლების ბიმოდალური ზღურბლი ($V_{\text{vir}} \approx 30\,\text{კმ/წმ}$):** $V > 40\,\text{კმ/წმ}$-ზე იზოლირებული დისკები მკაცრად ზის `0.144 dex` RAR-ზე; $V < 30\,\text{კმ/წმ}$-ზე ჯუჯები ორ მკვეთრ შტოდ იყოფა (რელიქტურ-მორევიანი `Draco` vs. უმორევო `DF2/NGC 2419`).

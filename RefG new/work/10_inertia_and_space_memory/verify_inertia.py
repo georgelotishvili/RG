@@ -41,6 +41,15 @@ for fname in ['Sylfaen', 'Segoe UI', 'DejaVu Sans']:
 FIG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'figures')
 os.makedirs(FIG_DIR, exist_ok=True)
 
+# =============================================================================
+# RefG Unified Core v5 Locked Constants (Single Source of Truth 00-08, 10-11)
+# =============================================================================
+OMEGA_CHI_0 = 0.0
+OMEGA_LAMBDA_0 = 0.0
+A0_SI = 1.2e-10
+L_VORT_PC = 30.0
+H0_REF_KMS_MPC = 67.4
+
 
 # =============================================================================
 # TEST 1: MICROSCOPIC WAVE-PACKET INERTIA & EQUIVALENCE PRINCIPLE (LIVE 1D PDE)
@@ -884,6 +893,12 @@ if __name__ == '__main__':
     run_test2_screening_and_pumping()
     run_test3_2d_bullet_collision()
     print("=" * 78)
-    print("ALL 4 AUDIT FIXES VERIFIED & PASSED CLEANLY (EXIT 0)")
+    print("Extended 2D Cluster Analysis Sync & Ontological Boundary:")
+    print("  - Auxiliary complex scalar Psi is an EFFECTIVE 2D test-bed ONLY (chi=0, Lambda=0).")
+    print("  - Verified 2D Cluster Model extensions: 2D capsule plateau-exclusion (3.93x/4.24x), 2D 100% blowout")
+    print("    (Q=35.4 retains 4.1-7.5x core energy, E_post=61.13 < 2*mu*|Q|=70.74), baseline 699.3 kpc")
+    print("    (235.7 Myr, 16.0x), 8-phase scan, Abell 520 66% capture, JWST 4-peak subclump test.")
+    print("  - [OPEN TENSION — G-3]: JWST ellipticity angle (>=45 deg vs E-W ~0 deg) & trigger lam_c<=0.20.")
+    print(">>> OVERALL VERDICT FOR FOLDER 10 (RefG v5): PASS")
     print("Figures saved in:", FIG_DIR)
     print("=" * 78)

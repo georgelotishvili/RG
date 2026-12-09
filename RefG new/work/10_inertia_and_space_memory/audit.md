@@ -1,7 +1,7 @@
-# 10. ინერცია და სივრცის დროითი მეხსიერება (`10_inertia_and_space_memory`) — აუდიტი (`v2`)
+# 10. ინერცია და სივრცის დროითი მეხსიერება (`10_inertia_and_space_memory`) — აუდიტი (`RefG v5`)
 
-**მოდული:** [derivation.md](file:///c:/Users/george/Desktop/fizikis%20statiebi/RefG/RefG%20new/work/10_inertia_and_space_memory/derivation.md)  
-**კოდი:** [verify_inertia.py](file:///c:/Users/george/Desktop/fizikis%20statiebi/RefG/RefG%20new/work/10_inertia_and_space_memory/verify_inertia.py) (`EXIT CODE 0`)
+**მოდული:** [derivation.md](derivation.md)  
+**კოდი:** [verify_inertia.py](verify_inertia.py) (`EXIT CODE 0`, სინქრონიზებულია `RefG v5` ერთსუბსტრატიან ბირთვზე)
 
 ---
 
@@ -26,13 +26,13 @@
 ## 3. პატიოსანი შენიშვნები — რა რჩება ჯერ კიდევ ღიად შემდეგი ეტაპისთვის
 1. **აღმოსავლეთის ორმოს 3 `NW–SE` ქვე-კვანძად გახლეჩვა (`Cha et al. 2025`):** ორი სუფთა 2D Q-ball-ის ერთჯერადი გავლისას (`TEST 3`) აღმოსავლეთის ორმო ოდნავ გაიწელა (`1.08×`), მაგრამ **ერთ მთლიან ბირთვად** დარჩა და 3 ცალკეულ ქვე-კვანძად თავისით არ დაიშალა. ეს პატიოსნად აჩვენებს, რომ `JWST 2025`-ის 3 აღმოსავლეთის კვანძის მისაღებად საჭიროა ან მრავალკვანძიანი საწყისი მდგომარეობა (წინა შერწყმის კვალი, როგორც `Cha+25` ვარაუდობს), ან უფრო ძლიერი 3D გრიგალური/ტურბულენტური არამდგრადობა.
 2. **არაწრფივი Q-ball გაბნევის სიჩქარეზე დამოკიდებული მუხრუჭი (`σ_eff/m` ზღვარი):** ტესტირებისას გამოჩნდა რეალური ფიზიკური შეზღუდვა — ზედმეტად ღრმა, ბრტყელბირთვიანი Q-ball ($\omega_E = 0.62$) შეჯახებისას არაწრფივად ამუხრუჭებს დასავლეთის „ტყვიას“ (`+275 კპს` გალაქტიკების `+496 კპს`-თან შედარებით), მაშინ როცა რბილბირთვიანი სწრაფი რეჟიმი ($\omega_E = 0.71, \omega_W = 0.80$) გალაქტიკებს `6.9 კპს` სიზუსტით მიჰყვება. ეს იძლევა პრინციპულად შემოწმებად ზედა ზღვარს თვითქმედების კონსტანტაზე $g_4 / c_{\text{med}}^2$.
-3. **UV გამოყვანა ფუნდამენტური მიკრო-ქსელიდან და 3D კალიბრაცია:** $\mathcal{L}_{\text{coll}}$ უკვე ჩაკეტილი, კონსერვატიული ეფექტური ველის თეორიაა, მაგრამ მისი 4 მაკროსკოპული პარამეტრის ($c_{\text{med}}, \mu_{\text{IR}}, g_4, g_6$) გამოყვანა ფუნდამენტური პიქსელ-ქსელის მოქმედებიდან (`§1.3`, `§2.1`) და 3D აბსოლუტური მასების კალიბრაცია (`Bradač+06` `2.8 / 2.3e14 M_sun`) რჩება მომდევნო ეტაპის ამოცანად.
+3. **UV გამოყვანა ფუნდამენტური მიკრო-ქსელიდან, 3D კოვარიანტულობა და 2D გროვების მოდელის დაძაბულობები (`G-3`):** დამხმარე ველი $\Psi$ ($U(1)$ მუხტი $Q$, `30:70` გაყოფა, ეკრანირებული 2D ჰელმჰოლცი `k_0⁻¹ = 264 kpc`, `88%` უარყოფითი `κ` ფონი, WEP ფარდობა `a_Ψ/a_gal ≈ 0.013`) არის **მხოლოდ 2D ეფექტური საცდელი მოდელი** და არა ბუნების ახალი ნაწილაკი. 2D გროვების გაფართოებულმა აუდიტმა გამოავლინა ორი კონკრეტული ღია დაძაბულობა: (ა) **JWST ელიფსურობის ორიენტაცია** ($\theta_{\text{maj}} \ge 45.4^\circ$ vs დაკვირვებული E–W `~0°`), და (ბ) **წრფივი ტრიგერის დაშლის ზღვარი** ($\lambda_c^{\text{coll}} \le 0.20 \ll 1.08$). ორივე ღიად ფიქსირდება `09`-ში (`G-3`).
 
 ---
 
 ## 4. შენახული ფიგურები (`figures/`)
-* [fig1_micro_inertia_equivalence.png](file:///c:/Users/george/Desktop/fizikis%20statiebi/RefG/RefG%20new/work/10_inertia_and_space_memory/figures/fig1_micro_inertia_equivalence.png) — მიკროსკოპული ხახუნი $=0$, წრფივი $m_i=E_0/c^2$ და 4 სახეობის WEP.
-* [fig2_screening_and_dynamic_pumping.png](file:///c:/Users/george/Desktop/fizikis%20statiebi/RefG/RefG%20new/work/10_inertia_and_space_memory/figures/fig2_screening_and_dynamic_pumping.png) — ეკრანირება `LIGO`-დან `Bullet`-მდე + დინამიკური ამოტუმბვა `1e-8`-დან (`dE = 2.12e-4`).
-* [fig3_bullet_cluster_2d_live_collision.png](file:///c:/Users/george/Desktop/fizikis%20statiebi/RefG/RefG%20new/work/10_inertia_and_space_memory/figures/fig3_bullet_cluster_2d_live_collision.png) — სრული 2D ჰიპერბოლური შეჯახება (`723 კპს`, `1.27×` ლორენც-შეკუმშვა, `West/Gas = 39.7×`).
-* [bullet_cluster_refg_jwst2025.png](file:///c:/Users/george/Desktop/fizikis%20statiebi/RefG/RefG%20new/work/10_inertia_and_space_memory/figures/bullet_cluster_refg_jwst2025.png) / [bullet_cluster_refg_pure.png](file:///c:/Users/george/Desktop/fizikis%20statiebi/RefG/RefG%20new/work/10_inertia_and_space_memory/figures/bullet_cluster_refg_pure.png) — `JWST 2025` მორფოლოგიური რუკები.
-* [george_capsule_lensing_analysis.png](file:///c:/Users/george/Desktop/fizikis%20statiebi/RefG/RefG%20new/work/10_inertia_and_space_memory/figures/george_capsule_lensing_analysis.png) — წაგრძელებული კაფსულის ოპტიკური ტესტი.
+* [fig1_micro_inertia_equivalence.png](figures/fig1_micro_inertia_equivalence.png) — მიკროსკოპული ხახუნი $=0$, წრფივი $m_i=E_0/c^2$ და 4 სახეობის WEP.
+* [fig2_screening_and_dynamic_pumping.png](figures/fig2_screening_and_dynamic_pumping.png) — ეკრანირება `LIGO`-დან `Bullet`-მდე + დინამიკური ამოტუმბვა `1e-8`-დან (`dE = 2.12e-4`).
+* [fig3_bullet_cluster_2d_live_collision.png](figures/fig3_bullet_cluster_2d_live_collision.png) — სრული 2D ჰიპერბოლური შეჯახება (`723 კპს`, `1.27×` ლორენც-შეკუმშვა, `West/Gas = 39.7×`).
+* [bullet_cluster_refg_jwst2025.png](figures/bullet_cluster_refg_jwst2025.png) / [bullet_cluster_refg_pure.png](figures/bullet_cluster_refg_pure.png) — `JWST 2025` მორფოლოგიური რუკები.
+* [george_capsule_lensing_analysis.png](figures/george_capsule_lensing_analysis.png) — წაგრძელებული კაფსულის ოპტიკური ტესტი.
