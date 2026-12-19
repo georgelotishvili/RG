@@ -1,32 +1,29 @@
-"""
-RefG — LOD 400: 09_reconciliation_and_gaps_LOD400 (RefG v5 — Pure Single-Substrate Core)
-Automated End-to-End Master Regression, 5-Key AST Parameter Lock, 22-Doc Parity &
-Live 4-Tier Honesty Aggregator across ALL 11 Active Modules (00-08, 10, 11).
+"""RefG LOD 400 regression suite.
 
-Checks Performed Freshly from Scratch:
-  1. [CHECK 1] 5-Key AST Single-Source-of-Truth Identity across ALL 11 scripts (00-08, 10, 11):
-       OMEGA_CHI_0 = 0.0, OMEGA_LAMBDA_0 = 0.0, A0_SI = 1.2e-10, L_VORT_PC = 30.0, H0_REF_KMS_MPC = 67.4
-       AND strictly ZERO forbidden legacy v4c/v4d dark-matter/dark-energy/Weyl-switch keys!
-  2. [CHECK 2] 22-File Documentation Header Parity across ALL derivation.md & audit.md (00-08, 10, 11):
-       Verifies every core report carries the synced 'RefG v5' header (zero stale 'v4d' headers).
-  3. [CHECK 3] Fresh Isolated Subprocess Execution of ALL 11 Verification Scripts (00-08, 10, 11),
-       asserting exit code 0 and verified 'OVERALL VERDICT ... PASS' lines.
-  4. [CHECK 4] Programmatic Live 4-Tier Honesty Aggregation from stdout:
-       - [DERIVED / VERIFIED]
-       - [RefG DATA PASS]
-       - [CONSISTENCY / BRIDGE]
-       - [OPEN TENSION / BOUNDARY / NO-GO]
-       - [CRITICAL OPEN PROBLEM]
+Checks 1–4 retain the RefG v5 contract for 00–08, 10 and 11. Check 5
+runs the independently versioned checks in 12 and 13, using the source
+fingerprints in their audits. --mutations adds six negative controls for
+Module 12 and twenty-one for Module 13. A run checks only the stated domains.
 """
 
+import argparse
 import ast
+import hashlib
 import os
 import pathlib
+import re
 import subprocess
 import sys
 import time
 
 WORK_ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--mutations", action="store_true",
+                    help="also run the in-memory negative controls of Modules 12 and 13")
+args = parser.parse_args()
+if not __debug__:
+    parser.error("Run without -O to keep assertions enabled.")
 
 MODULES = [
     ("00", "00_master_action_and_geometry",           "verify_master_action.py",       "Three-Observer Axioms, Fork, Shell, Elevator"),
@@ -41,6 +38,33 @@ MODULES = [
     ("10", "10_inertia_and_space_memory",             "verify_inertia.py",             "Live 1D Micro-Inertia & 2D Coupled Bullet PDE"),
     ("11", "11_vortex_galaxies_rar",                  "verify_vortex_galaxies.py",     "164 SPARC, 98% Blowout PDE & 8 Dwarfs (<1.9s)"),
 ]
+
+# The later modules use assertion-based scripts and audit tables. The v5
+# constants and stdout verdicts apply only to the MODULES group above.
+V6_MODULES = {
+    "12": ("12_substrate_dynamical_law_G0", (
+        "test1_coframe_elasticity_spectrum.py",
+        "test2_exact_healthy_branches_and_spherical.py",
+        "test3_scalar_coframe_and_nonmetricity.py",
+        "test4_scalar_boundary_radial.py",
+        "test5_complete_G0_proofs.py",
+        "verify_G0.py",
+        "verify_hamiltonian_and_asymptotics.py",
+        "verify_radial_boost_and_tdiff.py",
+        "verify_type8_and_pg_horizon.py",
+    )),
+    "13": ("13_tdiff_and_local_cosmic_matching", (
+        "test1_tdiff_exact_equations_and_local_mass.py",
+        "test2_local_cosmic_matching_v6_and_tdiff.py",
+        "test3_coupled_selfgravity_and_observables.py",
+        "test4_vacuum_transport_and_geometry.py",
+        "test5_mass_history_and_m87.py",
+        "test6_finite_branches_and_radial_evolution.py",
+        "verify_M13.py",
+    )),
+}
+MUTATION_SCRIPT = "run_mutation_checks.py"
+MUTATION_COUNTS = {"12": 6, "13": 21}
 
 LOCKED_KEYS = {
     "OMEGA_CHI_0": 0.0,
@@ -58,7 +82,7 @@ FORBIDDEN_LEGACY_KEYS = {
 }
 
 print("=" * 98)
-print("09_reconciliation_and_gaps_LOD400 — RefG v5 (PURE SINGLE-SUBSTRATE: chi=0, Lambda=0) FULL SUITE")
+print("RefG LOD 400 | v5 core and local gravity / v6 checks")
 print("=" * 98)
 
 # -----------------------------------------------------------------------------
@@ -68,7 +92,12 @@ ast_vals = {}
 legacy_found = []
 for code, folder, script, _ in MODULES:
     spath = WORK_ROOT / folder / script
-    tree = ast.parse(spath.read_text(encoding="utf-8"))
+    try:
+        tree = ast.parse(spath.read_text(encoding="utf-8"))
+    except (OSError, SyntaxError, UnicodeError) as exc:
+        print(f"  [{code}] Cannot read or parse {script}: {exc}")
+        ast_vals[code] = {}
+        continue
     d = {}
     for node in tree.body:
         if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
@@ -107,13 +136,13 @@ for code, folder, _, _ in MODULES:
         if not p.exists():
             doc_issues.append(f"{code}/{fn} (MISSING)")
         else:
-            first_line = p.read_text(encoding="utf-8").splitlines()[0]
+            first_line = p.read_text(encoding="utf-8").partition("\n")[0]
             if "RefG v5" not in first_line:
                 doc_issues.append(f"{code}/{fn} (HEADER NOT RefG v5: {first_line})")
 
 n_docs = 2 * len(MODULES)
 check2_pass = len(doc_issues) == 0
-print(f"\n[CHECK 2] Documentation Header Parity across ALL {n_docs} derivation.md / audit.md Files:")
+print(f"\n[CHECK 2] RefG v5 headers in {n_docs} derivation.md / audit.md files:")
 print(f"  Files audited: {n_docs}/{n_docs} | Missing or non-v5 headers: {len(doc_issues)}")
 for item in doc_issues:
     print(f"    ! {item}")
@@ -122,9 +151,22 @@ print(f"  -> CHECK 2 ({n_docs}-File RefG v5 Documentation Parity): {'PASS' if ch
 # -----------------------------------------------------------------------------
 # [CHECK 3] Fresh End-to-End Execution of ALL 11 Verification Scripts
 # -----------------------------------------------------------------------------
-print(f"\n[CHECK 3] Live End-to-End Subprocess Execution of ALL {len(MODULES)} Verification Scripts:")
+print(f"\n[CHECK 3] Live execution of {len(MODULES)} RefG v5 scripts:")
 env = os.environ.copy()
 env["PYTHONIOENCODING"] = "utf-8"
+env.pop("PYTHONOPTIMIZE", None)
+
+
+def run_script(path, *, strict=False):
+    options = ["-B", "-X", "utf8"]
+    if strict:
+        options.extend(["-W", "error"])
+    return subprocess.run(
+        [sys.executable, *options, str(path)], cwd=path.parent, env=env,
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+    )
+
+
 exec_results = []
 parsed_tags = {
     "DERIVED": [],
@@ -138,15 +180,10 @@ t_total_0 = time.perf_counter()
 for code, folder, script, desc in MODULES:
     spath = WORK_ROOT / folder / script
     t0 = time.perf_counter()
-    proc = subprocess.run(
-        [sys.executable, str(spath)],
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-        env=env,
-        cwd=str(WORK_ROOT / folder),
-    )
+    if not spath.parent.is_dir():
+        print(f"  [{code}] FAIL: missing directory {folder}")
+        continue
+    proc = run_script(spath)
     dt = time.perf_counter() - t0
     stdout_lines = proc.stdout.splitlines()
     verdict_line = ""
@@ -169,7 +206,7 @@ for code, folder, script, desc in MODULES:
             if s.startswith("->"):
                 parsed_tags["CONSISTENCY"].append(f"[{code}] {s}")
 
-    ok = (proc.returncode == 0) and ("PASS" in verdict_line)
+    ok = proc.returncode == 0 and verdict_line.endswith(": PASS")
     exec_results.append((code, desc, proc.returncode, dt, verdict_line, ok))
     status_str = "PASS" if ok else f"FAIL (rc={proc.returncode})"
     print(f"  [{code}] {desc:48s} | {dt:5.2f}s | {status_str}")
@@ -181,18 +218,18 @@ for code, folder, script, desc in MODULES:
 t_total = time.perf_counter() - t_total_0
 n_passed = sum(1 for r in exec_results if r[5])
 check3_pass = n_passed == len(MODULES)
-print(f"  Total suite wall-clock runtime: {t_total:.2f}s | Passed: {n_passed}/{len(MODULES)}")
-print(f"  -> CHECK 3 (Full {len(MODULES)}-Module Live Execution): {'PASS' if check3_pass else 'FAIL'}")
+print(f"  v5 execution time: {t_total:.2f}s | Passed: {n_passed}/{len(MODULES)}")
+print(f"  -> CHECK 3 (v5 execution): {'PASS' if check3_pass else 'FAIL'}")
 
 # -----------------------------------------------------------------------------
-# [CHECK 4] Programmatic Live 4-Tier Honesty Aggregation (RefG v5)
+# [CHECK 4] Aggregate the five categories printed by v5 scripts.
 # -----------------------------------------------------------------------------
-print("\n[CHECK 4] Programmatic Live 4-Tier Scorecard (RefG v5 Pure Single-Substrate Core):")
-print(f"  1. [DERIVED / VERIFIED] ({len(parsed_tags['DERIVED'])} exact theorems & PDE/ODE gates across 00-07)")
-print(f"  2. [RefG DATA PASS] ({len(parsed_tags['DATA_PASS'])} unconditional chi=0 observational fits):")
+print("\n[CHECK 4] RefG v5 output categories")
+print(f"  1. [DERIVED / VERIFIED] ({len(parsed_tags['DERIVED'])} reported checks)")
+print(f"  2. [RefG DATA PASS] ({len(parsed_tags['DATA_PASS'])} reported data checks):")
 for item in parsed_tags["DATA_PASS"]:
     print(f"       + {item}")
-print(f"  3. [CONSISTENCY / BRIDGE] ({len(parsed_tags['CONSISTENCY'])} compatibility gates across 00-08)")
+print(f"  3. [CONSISTENCY / BRIDGE] ({len(parsed_tags['CONSISTENCY'])} reported checks)")
 print(f"  4. [OPEN TENSION / BOUNDARY / NO-GO] ({len(parsed_tags['OPEN_TENSION'])} explicitly flagged boundaries):")
 for item in parsed_tags["OPEN_TENSION"]:
     print(f"       ~ {item}")
@@ -206,13 +243,94 @@ check4_pass = (
     and (len(parsed_tags["OPEN_TENSION"]) >= 5)
     and (len(parsed_tags["CRITICAL_OPEN"]) >= 2)
 )
-print(f"  -> CHECK 4 (Programmatic 4-Tier Honesty Aggregation): {'PASS' if check4_pass else 'FAIL'}")
+print(f"  -> CHECK 4 (v5 output tags): {'PASS' if check4_pass else 'FAIL'}")
 
-all_pass = check1_pass and check2_pass and check3_pass and check4_pass
+
+def audit_issues(code, directory, required):
+    """Check module headers and match each script to its own audit row."""
+    issues = []
+    reports = {}
+    for name in ("derivation.md", "audit.md"):
+        try:
+            reports[name] = (directory / name).read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            issues.append(str(exc))
+            continue
+        if not re.match(rf"^# Module {code}:? +\S", reports[name]):
+            issues.append(f"Unexpected or missing header in {name}")
+
+    rows = re.findall(
+        r"^\| \[[^\]]+\]\(([^()]+\.py)\) \|.*?\| `([A-Fa-f0-9]{12})` \|\s*$",
+        reports.get("audit.md", ""), re.MULTILINE,
+    )
+    manifest = dict(rows)
+    if len(manifest) != len(rows):
+        issues.append("Duplicate script in audit.md")
+    for name in sorted(set(manifest) - set(required)):
+        issues.append(f"Unregistered script in audit.md: {name}")
+    for name in required:
+        try:
+            actual = hashlib.sha256((directory / name).read_bytes()).hexdigest()[:12]
+        except OSError as exc:
+            issues.append(str(exc))
+            continue
+        if actual != manifest.get(name, "").lower():
+            issues.append(f"Missing or stale SHA-256 prefix for {name}: expected {actual.upper()}")
+    return issues
+
+
+def run_extension(code, directory, name):
+    started = time.perf_counter()
+    path = directory / name
+    if not path.is_file():
+        print(f"  [{code}] {name} | FAIL (missing file)")
+        return False
+    proc = run_script(path, strict=True)
+    ok = proc.returncode == 0
+    if name == MUTATION_SCRIPT:
+        n = MUTATION_COUNTS[code]
+        ok = ok and f"Module {code} mutation checks passed: {n}/{n}" in proc.stdout.splitlines()
+    seconds = time.perf_counter() - started
+    print(f"  [{code}] {name:48s} | {seconds:5.2f}s | {'PASS' if ok else 'FAIL'}", flush=True)
+    if not ok or name == MUTATION_SCRIPT:
+        print("\n".join(proc.stdout.splitlines()[-8:]))
+    if not ok and proc.stderr:
+        print(proc.stderr[-1200:])
+    return ok
+
+
+print("\n[CHECK 5] Modules 12 and 13 | reports, SHA-256 prefixes and strict execution")
+check5_pass = True
+extension_passed = 0
+for code, (folder, scripts) in V6_MODULES.items():
+    directory = WORK_ROOT / folder
+    required = scripts + (MUTATION_SCRIPT,)
+    issues = audit_issues(code, directory, required)
+    print(f"  [{code}] Documentation and script fingerprints: {'FAIL' if issues else 'PASS'}")
+    for issue in issues:
+        print(f"       ! {issue}")
+    passed = sum(run_extension(code, directory, name) for name in scripts)
+    extension_passed += passed
+    check5_pass &= not issues and passed == len(scripts)
+    print(f"  [{code}] Standard checks passed: {passed}/{len(scripts)}")
+print(f"  -> CHECK 5 (v6): {'PASS' if check5_pass else 'FAIL'}")
+
+mutation_ok = True
+if args.mutations:
+    print("\n[OPTIONAL] Negative controls in Modules 12 and 13")
+    for code, (folder, _) in V6_MODULES.items():
+        mutation_ok &= run_extension(code, WORK_ROOT / folder, MUTATION_SCRIPT)
+else:
+    print("  Negative controls skipped. Use --mutations to include them.")
+
+all_pass = all((check1_pass, check2_pass, check3_pass, check4_pass, check5_pass, mutation_ok))
+standard_count = len(MODULES) + sum(len(scripts) for _, scripts in V6_MODULES.values())
 print("\n" + "=" * 98)
-print(f">>> OVERALL LOD 400 REPOSITORY VERDICT (RefG v5, ALL 11 MODULES): {'ALL 11 MODULES + INTEGRITY CHECKS PASSED' if all_pass else 'FAILED'}")
-print(">>> CRITICAL OPEN FRONTIERS: G-0 (Unified 3+1D Action), G-1 (chi=0, Lam=0 CMB/Acceleration)")
-print(">>> OPEN EXTENSIONS/TENSIONS: G-2 (Spin-2 GW Shear), G-3 (3D Bullet + JWST Angle/Trigger), G-4 (Bounce EOS), G-5 (3D Vortex Law)")
+print(f">>> STANDARD SCRIPTS PASSED: {n_passed + extension_passed}/{standard_count} "
+      f"across {len(MODULES) + len(V6_MODULES)} modules")
+print(f">>> OVERALL LOD 400 REGRESSION VERDICT: {'PASS' if all_pass else 'FAIL'}")
+print(">>> G-0 remains OPEN. The local vacuum and finite-density calculations have different domains.")
+print(">>> See gaps_and_roadmap.md for the versioned open problems.")
 print("=" * 98)
 if not all_pass:
     raise SystemExit(1)

@@ -1,9 +1,19 @@
-# Local assistant rules, manuscripts, and private archives
+# Local assistant rules, internal notes, manuscripts, and private archives
+GEMINI.md
+CLAUDE.md
+AGENTS.md
 .agents/
+.claude/
+.codex/
+.cursor/
 CODES.md
 სტატიები/
+Review_G*/
 RefG new/intuitive/archive_old_versions/
 RefG new/ინტუიციური_ვერსიების_გადატანის_რეცენზია_2026-11-24.txt
+scratch/
+tmp/
+*.zip
 
 # Python caches and environments
 __pycache__/
